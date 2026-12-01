@@ -1,0 +1,23 @@
+{
+  "dataset_name": "sample-generation",
+  "version": "1.0",
+  "queries": [
+    {
+      "query_id": "g001",
+      "query": "What does RAG stand for?",
+      "answerable": true,
+      "reference_answers": ["Retrieval-augmented generation", "Retrieval augmented generation"]
+    },
+    {
+      "query_id": "g002",
+      "query": "Which component finds source documents?",
+      "answerable": true,
+      "reference_answers": ["The retriever", "Retriever"]
+    },
+    {
+      "query_id": "g003",
+      "query": "When was the sample corpus published?",
+      "answerable": false
+    }
+  ]
+}

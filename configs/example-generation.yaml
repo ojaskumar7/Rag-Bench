@@ -1,0 +1,13 @@
+experiment:
+  name: sample-generation
+  description: Deterministic answer, citation, and abstention checks
+dataset:
+  path: ../datasets/sample-generation.json
+generator:
+  module: ragbench.adapters.generation_example
+  class: ExampleGenerator
+evaluation:
+  type: generation
+output:
+  directory: ../results
+  formats: [terminal, json]

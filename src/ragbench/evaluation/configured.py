@@ -1,0 +1,29 @@
+"""Dispatch configured experiments by evaluator type."""
+
+from pathlib import Path
+
+from ragbench.core.config import read_config, validate_config, validate_retrieval_config
+from ragbench.core.exceptions import ConfigError
+from ragbench.evaluation.experiment import run_retrieval_experiment
+from ragbench.evaluation.result import RunResult
+from ragbench.generation.config import GenerationRunConfig
+from ragbench.generation.experiment import (
+    GenerationRunResult,
+    run_generation_experiment,
+)
+
+
+def run_configured_experiment(config_path: Path) -> RunResult | GenerationRunResult:
+    config_path = config_path.absolute()
+    data = read_config(config_path)
+    evaluation = data.get("evaluation") if isinstance(data, dict) else None
+    if isinstance(evaluation, dict) and evaluation.get("type") == "generation":
+        config = validate_config(config_path, data, GenerationRunConfig)
+        if len(config.output.formats) != len(set(config.output.formats)):
+            raise ConfigError(
+                f"invalid config {str(config_path)!r}: output.formats must be unique"
+            )
+        return run_generation_experiment(config_path, config)
+    return run_retrieval_experiment(
+        config_path, validate_retrieval_config(config_path, data)
+    )

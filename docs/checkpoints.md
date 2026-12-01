@@ -68,3 +68,20 @@ Verified stable imports, report round trips, default and continue failure
 policies, score slices, metadata, custom metrics, comparison behavior, and a
 timed SQLite search. All 72 tests and both Ruff checks passed. The SQLite
 example returned Recall@1 of 0.5 and Recall@3 of 1.0.
+
+## Checkpoint 8 · Generation evaluation
+
+Added labeled generation datasets, a standalone generator interface, and
+deterministic exact-match, citation, and abstention checks. Optional judge
+adapters score correctness, groundedness, and relevance. Reports keep those
+assessments separate and retain the judge settings, explanations, and evidence.
+
+The existing CLI runs and reopens generation reports using the shared file store.
+The [generation guide](generation-api.md) describes the Python API, input format,
+and judge extension. Verification used a fixture judge. The included generation
+sample does not require a live provider.
+
+The labeled example produced exact match of 0.5 across two queries, citation
+validity of 0.75 across two answers, and abstention accuracy of 1.0 across
+three queries. All 78 tests and both Ruff checks passed. Checkpoint 9 covers
+performance evaluation.

@@ -10,9 +10,8 @@ from ragbench.core.config import RunConfig
 from ragbench.evaluators.retrieval.evaluator import ScoresByK
 
 
-class RunMetadata(BaseModel):
+class ExperimentMetadata(BaseModel):
     run_id: UUID4
-    config: RunConfig
     config_path: Path
     dataset_path: Path
     dataset_name: str
@@ -22,6 +21,10 @@ class RunMetadata(BaseModel):
     started_at: datetime
     completed_at: datetime
     aggregation: str = "macro"
+
+
+class RunMetadata(ExperimentMetadata):
+    config: RunConfig
 
 
 class QueryFailure(BaseModel):

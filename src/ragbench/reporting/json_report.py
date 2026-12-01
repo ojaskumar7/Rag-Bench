@@ -4,11 +4,12 @@ from contextlib import suppress
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from pydantic import BaseModel
+
 from ragbench.core.exceptions import ReportError
-from ragbench.evaluation.result import RunResult
 
 
-def write_json_report(result: RunResult, directory: Path) -> Path:
+def write_json_report(result: BaseModel, directory: Path) -> Path:
     """Atomically replace report.json after the entire report has been written."""
     path = directory / "report.json"
     temporary_path = None

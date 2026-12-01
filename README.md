@@ -2,7 +2,8 @@
 
 RAGBench is a Python toolkit for evaluating retrieval-augmented generation
 systems through retriever adapters. Run a retrieval evaluation from YAML to
-get per-query and aggregate scores.
+get per-query and aggregate scores. Run the [generation example](docs/generation-api.md)
+to evaluate answers, citations, and abstention.
 
 ## Run a retrieval evaluation
 
@@ -85,4 +86,5 @@ Run the project's tests with `uv run pytest`. Run lint and format checks with
 - [Retriever contract and scoring policies](docs/architecture.md)
 - [Dataset format](docs/dataset-format.md)
 - [Retrieval v1 API, configuration, and extensions](docs/retrieval-api.md)
+- [Generation API, datasets, and optional judges](docs/generation-api.md)
 - [Implementation checkpoints](docs/checkpoints.md)

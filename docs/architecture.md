@@ -42,3 +42,5 @@ Compute each metric for every configured positive `K`, using at most the first `
 Missing relevant documents contribute no hits. Score ties follow the returned order. Duplicate result IDs invalidate the ranking. A valid empty ranking scores zero on every metric. Each aggregate is the arithmetic mean of valid per-query scores for the same metric and cutoff. A run with no valid scores has no aggregate score for that metric. Report failed queries with diagnostics. Use hand-calculated cases to verify the formulas at the metrics checkpoint.
 
 The [retrieval v1 API](retrieval-api.md) documents tag filters and slices, opt-in metadata, adapter timeouts, and custom metrics.
+
+Generation shares the configured run, dataset hashing, and saved report lifecycle. Its adapter, dataset labels, and score groups are defined in the [generation API](generation-api.md).

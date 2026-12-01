@@ -801,24 +801,24 @@ optional usage metadata.
 
 Planned tests and metrics:
 
--   [ ] Answer correctness against reference answers.
--   [ ] Faithfulness / groundedness against supplied context.
--   [ ] Answer relevance to the query.
--   [ ] Citation presence and citation-to-source validity.
--   [ ] Abstention behavior for unanswerable questions.
--   [ ] Deterministic checks where possible.
--   [ ] Optional LLM-as-a-judge evaluator with judge model, prompt, and
+-   [x] Answer correctness against reference answers.
+-   [x] Faithfulness / groundedness against supplied context.
+-   [x] Answer relevance to the query.
+-   [x] Citation presence and citation-to-source validity.
+-   [x] Abstention behavior for unanswerable questions.
+-   [x] Deterministic checks where possible.
+-   [x] Optional LLM-as-a-judge evaluator with judge model, prompt, and
     version recorded.
--   [ ] Per-example explanations and evidence for judge-based scores.
+-   [x] Per-example explanations and evidence for judge-based scores.
 
 **Checkpoint 8 --- Generation evaluation works**
 
--   [ ] Generation tests can run without changing retrieval-only users'
+-   [x] Generation tests can run without changing retrieval-only users'
     adapters.
--   [ ] Deterministic and model-judged scores are clearly distinguished.
--   [ ] Judge configuration and outputs are recorded.
--   [ ] Results include per-example values and aggregate summaries.
--   [ ] A small labeled generation dataset has verified expected
+-   [x] Deterministic and model-judged scores are clearly distinguished.
+-   [x] Judge configuration and outputs are recorded.
+-   [x] Results include per-example values and aggregate summaries.
+-   [x] A small labeled generation dataset has verified expected
     behavior.
 
 ### Phase 9 --- Performance evaluation (future, approximately 20--40 hours)
@@ -1114,7 +1114,7 @@ standardized document results.
   5            Retrieval-only CLI MVP                 Complete
   6            Run persistence and comparison         Complete
   7            Retrieval v1                           Complete
-  8            Generation evaluator                   Future
+  8            Generation evaluator                   Complete
   9            Performance evaluator                  Future
   10           Robustness evaluator                   Future
   11           Unified RAG framework and PyPI release Future

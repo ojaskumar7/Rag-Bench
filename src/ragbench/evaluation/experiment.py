@@ -8,11 +8,12 @@ from uuid import uuid4
 
 from pydantic import ValidationError
 
-from ragbench.core.config import RetrieverConfig, load_run_config
+from ragbench.core.config import RunConfig, load_run_config
 from ragbench.core.exceptions import ConfigError, RetrievalError
 from ragbench.core.interfaces import BaseRetriever
 from ragbench.core.models import QuerySample, RetrievedDocument
 from ragbench.datasets.loader import load_dataset_with_hash
+from ragbench.evaluation.components import load_component
 from ragbench.evaluation.result import QueryFailure, RunMetadata, RunResult, TagSlice
 from ragbench.evaluation.runner import retrieve_query
 from ragbench.evaluators.retrieval.evaluator import (
@@ -25,12 +26,18 @@ from ragbench.evaluators.retrieval.evaluator import (
 
 def run_experiment(config_path: str | Path) -> RunResult:
     """Load a trusted config, run its adapter, and build a retrieval result."""
-    started_at = datetime.now(UTC)
     config_path = Path(config_path).absolute()
-    config = load_run_config(config_path)
+    return run_retrieval_experiment(config_path, load_run_config(config_path))
+
+
+def run_retrieval_experiment(config_path: Path, config: RunConfig) -> RunResult:
+    started_at = datetime.now(UTC)
     dataset_path = config_path.parent / config.dataset.path
     dataset, dataset_sha256 = load_dataset_with_hash(dataset_path)
-    retriever = _load_adapter(config.retriever)
+    adapter = config.retriever
+    retriever = load_component(
+        adapter.module, adapter.class_name, BaseRetriever, "adapter"
+    )
     timeout = config.retriever.timeout_seconds
     if (
         timeout is not None
@@ -155,18 +162,3 @@ def _load_metrics(
             ) from error
         metrics[name] = metric
     return metrics
-
-
-def _load_adapter(config: RetrieverConfig) -> BaseRetriever:
-    identity = f"{config.module}.{config.class_name}"
-    try:
-        adapter_class = getattr(import_module(config.module), config.class_name)
-        if not isinstance(adapter_class, type) or not issubclass(
-            adapter_class, BaseRetriever
-        ):
-            raise TypeError("adapter class must inherit BaseRetriever")
-        return adapter_class()
-    except Exception as error:
-        raise ConfigError(
-            f"could not initialize adapter {identity!r}: {type(error).__name__}: {error}"
-        ) from error

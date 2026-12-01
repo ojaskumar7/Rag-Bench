@@ -3,12 +3,14 @@
 import json
 from hashlib import sha256
 from pathlib import Path
-from typing import NoReturn
+from typing import NoReturn, TypeVar
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from ragbench.core.exceptions import DatasetError
 from ragbench.core.models import Dataset
+
+DatasetModel = TypeVar("DatasetModel", bound=BaseModel)
 
 
 def load_dataset(path: str | Path) -> Dataset:
@@ -19,6 +21,12 @@ def load_dataset(path: str | Path) -> Dataset:
 
 def load_dataset_with_hash(path: str | Path) -> tuple[Dataset, str]:
     """Return the dataset and the SHA-256 digest of the exact bytes used."""
+    return load_typed_dataset(path, Dataset)
+
+
+def load_typed_dataset(
+    path: str | Path, model: type[DatasetModel]
+) -> tuple[DatasetModel, str]:
     path = Path(path)
     try:
         content = path.read_bytes()
@@ -43,7 +51,7 @@ def load_dataset_with_hash(path: str | Path) -> tuple[Dataset, str]:
         raise DatasetError(f"{str(path)!r}: invalid JSON: {error}") from error
 
     try:
-        dataset = Dataset.model_validate(data)
+        dataset = model.model_validate(data)
     except ValidationError as error:
         details = "\n".join(
             _format_issue(issue["loc"], issue["msg"], data)

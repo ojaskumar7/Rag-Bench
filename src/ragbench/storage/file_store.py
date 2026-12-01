@@ -4,16 +4,19 @@ from contextlib import suppress
 from pathlib import Path
 from uuid import UUID
 
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
 
 from ragbench.core.exceptions import ReportError
 from ragbench.evaluation.result import RunResult
+from ragbench.generation.experiment import GenerationRunResult
 from ragbench.reporting.json_report import write_json_report
 
 DEFAULT_RUNS_DIR = Path("results")
+SavedRun = RunResult | GenerationRunResult
+_saved_run = TypeAdapter(SavedRun)
 
 
-def save_run(result: RunResult, directory: Path) -> Path:
+def save_run(result: SavedRun, directory: Path) -> Path:
     run_directory = directory / str(result.metadata.run_id)
     try:
         run_directory.mkdir(parents=True, exist_ok=False)
@@ -30,7 +33,7 @@ def save_run(result: RunResult, directory: Path) -> Path:
         raise
 
 
-def load_run(run_id: str, directory: Path) -> RunResult:
+def load_run(run_id: str, directory: Path) -> SavedRun:
     try:
         identifier = UUID(run_id)
         if identifier.version != 4 or str(identifier) != run_id:
@@ -40,7 +43,7 @@ def load_run(run_id: str, directory: Path) -> RunResult:
 
     path = directory / str(identifier) / "report.json"
     try:
-        result = RunResult.model_validate_json(path.read_bytes())
+        result = _saved_run.validate_json(path.read_bytes())
     except OSError as error:
         raise ReportError(
             f"could not read run report {str(path)!r}: {error}"
@@ -52,6 +55,9 @@ def load_run(run_id: str, directory: Path) -> RunResult:
 
     if result.metadata.run_id != identifier:
         raise ReportError(f"run ID in {str(path)!r} does not match its directory")
+
+    if isinstance(result, GenerationRunResult):
+        return result
 
     evaluation = result.metadata.config.evaluation
     expected_metrics = set(evaluation.metrics)

@@ -1,7 +1,7 @@
 """Typed configuration for a retrieval evaluation."""
 
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, TypeVar
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
@@ -9,6 +9,8 @@ from yaml import YAMLError
 
 from ragbench.core.exceptions import ConfigError
 from ragbench.core.models import NonBlankString, PositiveInteger
+
+ConfigModel = TypeVar("ConfigModel", bound=BaseModel)
 
 BUILTIN_METRICS = ("recall", "precision", "hit_rate", "mrr", "ndcg")
 OutputFormat = Literal["terminal", "json"]
@@ -63,15 +65,16 @@ class RunConfig(_ConfigModel):
     output: OutputConfig
 
 
-def load_run_config(path: Path) -> RunConfig:
-    """Read safe YAML and validate it before importing any adapter."""
+def read_config(path: Path) -> object:
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, YAMLError, RecursionError, ValueError) as error:
         raise ConfigError(f"could not load config {str(path)!r}: {error}") from error
 
+
+def validate_config(path: Path, data: object, model: type[ConfigModel]) -> ConfigModel:
     try:
-        config = RunConfig.model_validate(data)
+        return model.model_validate(data)
     except ValidationError as error:
         details = "\n".join(
             f"  {'.'.join(map(str, issue['loc'])) or 'config'}: {issue['msg']}"
@@ -79,6 +82,14 @@ def load_run_config(path: Path) -> RunConfig:
         )
         raise ConfigError(f"invalid config {str(path)!r}\n{details}") from error
 
+
+def load_run_config(path: Path) -> RunConfig:
+    """Read safe YAML and validate it before importing any adapter."""
+    return validate_retrieval_config(path, read_config(path))
+
+
+def validate_retrieval_config(path: Path, data: object) -> RunConfig:
+    config = validate_config(path, data, RunConfig)
     for field, values in (
         ("evaluation.k_values", config.evaluation.k_values),
         ("evaluation.metrics", config.evaluation.metrics),

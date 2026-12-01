@@ -27,3 +27,7 @@ class ReportError(RAGBenchError):
 
 class MetricError(RAGBenchError):
     """A custom metric failed to return a valid score."""
+
+
+class GenerationError(RAGBenchError):
+    """A generator or judge failed for a dataset query."""

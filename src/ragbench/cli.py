@@ -5,10 +5,14 @@ import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from ragbench.core.exceptions import RAGBenchError
+from ragbench.core.exceptions import RAGBenchError, ReportError
 from ragbench.datasets import load_dataset
-from ragbench.evaluation.experiment import run_experiment
+from ragbench.evaluation.configured import run_configured_experiment
+from ragbench.evaluation.result import RunResult
+from ragbench.generation import load_generation_dataset
+from ragbench.generation.experiment import GenerationRunResult
 from ragbench.reporting.comparison import render_comparison
+from ragbench.reporting.generation import render_generation
 from ragbench.reporting.terminal import render_terminal
 from ragbench.storage.file_store import DEFAULT_RUNS_DIR, load_run, save_run
 
@@ -20,8 +24,11 @@ def main(argv: list[str] | None = None) -> int:
     dataset_commands = dataset.add_subparsers(required=True)
     validate = dataset_commands.add_parser("validate", help="Validate a JSON dataset")
     validate.add_argument("path", type=Path, help="Path to the JSON dataset")
+    validate.add_argument(
+        "--type", choices=("retrieval", "generation"), default="retrieval"
+    )
     validate.set_defaults(handler=_validate_dataset)
-    run = commands.add_parser("run", help="Run a configured retrieval evaluation")
+    run = commands.add_parser("run", help="Run a configured evaluation")
     run.add_argument(
         "--config", type=Path, required=True, help="Path to the YAML config"
     )
@@ -53,12 +60,13 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _validate_dataset(args: argparse.Namespace) -> None:
-    result = load_dataset(args.path)
+    loader = load_generation_dataset if args.type == "generation" else load_dataset
+    result = loader(args.path)
     print(f"Valid dataset {result.dataset_name!r} (version {result.version}).")
 
 
 def _run(args: argparse.Namespace) -> int:
-    result = run_experiment(args.config)
+    result = run_configured_experiment(args.config)
     output = result.metadata.config.output
     report_path = None
     if "json" in output.formats:
@@ -66,22 +74,31 @@ def _run(args: argparse.Namespace) -> int:
         report_path = save_run(result, directory)
     print(f"Run ID: {result.metadata.run_id}")
     if "terminal" in output.formats:
-        print(render_terminal(result))
+        _print_report(result)
     if report_path is not None:
         print(f"JSON report written to {report_path}")
-    if result.failures and not result.per_query:
+    if isinstance(result, RunResult) and result.failures and not result.per_query:
         print("No queries scored because retrieval failed.", file=sys.stderr)
         return 1
     return 0
 
 
 def _report(args: argparse.Namespace) -> None:
-    print(render_terminal(load_run(args.run_id, args.runs_dir)))
+    _print_report(load_run(args.run_id, args.runs_dir))
+
+
+def _print_report(result: RunResult | GenerationRunResult) -> None:
+    if isinstance(result, GenerationRunResult):
+        print(render_generation(result))
+    else:
+        print(render_terminal(result))
 
 
 def _compare(args: argparse.Namespace) -> int:
     baseline = load_run(args.baseline_id, args.runs_dir)
     candidate = load_run(args.candidate_id, args.runs_dir)
+    if not isinstance(baseline, RunResult) or not isinstance(candidate, RunResult):
+        raise ReportError("compare requires two retrieval runs")
     comparison, regressed = render_comparison(baseline, candidate, args.max_drop)
     print(comparison)
     return int(regressed)
