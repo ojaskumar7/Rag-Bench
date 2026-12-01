@@ -653,22 +653,22 @@ contract.
 
 Tasks:
 
--   [ ] Implement a simple in-memory or deterministic sample retriever.
--   [ ] Implement a custom adapter example.
--   [ ] Normalize adapter outputs to `RetrievedDocument`.
--   [ ] Validate rank order, result count, and duplicate IDs.
--   [ ] Implement per-query retrieval execution.
--   [ ] Define adapter error handling and run failure behavior.
--   [ ] Add integration tests using a fake retriever.
+-   [x] Implement a simple in-memory or deterministic sample retriever.
+-   [x] Implement a custom adapter example.
+-   [x] Normalize adapter outputs to `RetrievedDocument`.
+-   [x] Validate rank order, result count, and duplicate IDs.
+-   [x] Implement per-query retrieval execution.
+-   [x] Define adapter error handling and run failure behavior.
+-   [x] Add integration tests using a fake retriever.
 
 **Checkpoint 3 --- Framework-agnostic execution works**
 
--   [ ] A user can implement `BaseRetriever` without modifying RAGBench.
--   [ ] Runner sends each query and requested K to the adapter.
--   [ ] Returned results are normalized and validated.
--   [ ] Adapter failures identify the failing query and preserve useful
+-   [x] A user can implement `BaseRetriever` without modifying RAGBench.
+-   [x] Runner sends each query and requested K to the adapter.
+-   [x] Returned results are normalized and validated.
+-   [x] Adapter failures identify the failing query and preserve useful
     diagnostics.
--   [ ] A complete dataset can be executed with a fake retriever.
+-   [x] A complete dataset can be executed with a fake retriever.
 
 **Exit condition:** RAGBench can collect ranked document IDs for every
 query.
@@ -1119,7 +1119,7 @@ standardized document results.
   0            Architecture and contracts finalized   Complete
   1            Python package and core models         Complete
   2            Dataset loader and validation          Complete
-  3            Adapter and retrieval execution        Planned
+  3            Adapter and retrieval execution        Complete
   4            Retrieval metrics verified             Planned
   5            Retrieval-only CLI MVP                 Planned
   6            Run persistence and comparison         Planned

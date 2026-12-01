@@ -8,14 +8,16 @@ Use the `src/ragbench/` package layout described in `plan.md`. Keep contracts in
 
 ## Connecting a retriever
 
-Implement `BaseRetriever` with the synchronous signature `retrieve(self, query: str, k: int) -> list[RetrievedDocument]`. Pass an instance to the Python runner or select its adapter class in the CLI configuration once those entry points are available. The runner supplies the dataset's query text and a positive integer `k`.
+Implement `BaseRetriever` with the synchronous signature `retrieve(self, query: str, k: int) -> list[RetrievedDocument]`. Pass the adapter instance to `ragbench.evaluation.run_retrieval(dataset, retriever, k)`. The runner supplies each sample's query text and the requested positive integer `k`. It returns a dictionary of rankings keyed by query ID in dataset order.
 
 - Return zero to `k` results in best-to-worst order. Ranks are contiguous and start at 1.
 - Use a unique, stable `doc_id` per result. The ID must match the exact ID used in the dataset.
 - A `RetrievedDocument` has `doc_id`, a positive integer `rank`, an optional finite numeric `score`, and optional `metadata` with string keys. Document the score's meaning and direction if the adapter supplies it. Metrics use the returned order.
-- An empty list is a valid ranking. If retrieval fails, raise an exception so the runner can associate it with the query. The runner rejects rankings that violate the contract and identifies the failing query.
+- An empty list is a valid ranking. On the first adapter failure or invalid ranking, the runner raises `ragbench.core.exceptions.RetrievalError` and stops. The error exposes `query_id`, includes a diagnostic, and preserves the original adapter exception as its cause.
 
 For the dataset example, an adapter that finds `doc_101` first can return `[RetrievedDocument(doc_id="doc_101", rank=1)]` for any positive `k`.
+
+The [custom adapter example](../examples/custom_adapter.py) shows how to turn a search function's ordered document IDs into `RetrievedDocument` records. Keep this translation inside the adapter so the runner can use the same contract for different search backends.
 
 ## Retrieval scoring
 

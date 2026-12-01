@@ -15,8 +15,10 @@ python -m pip install -e .
 python examples/basic_retriever.py
 ```
 
-The example validates the sample JSON dataset, passes its query to a deterministic
-retriever, and prints the ranked document IDs.
+The example loads the sample JSON dataset and uses `run_retrieval()` to run
+every query through a deterministic retriever. It prints the ranked document IDs
+for each query. See [the custom adapter example](examples/custom_adapter.py) for
+wrapping an existing search function.
 
 To check a dataset file on its own, run:
 

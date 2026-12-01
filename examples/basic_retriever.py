@@ -1,10 +1,11 @@
-"""Run a deterministic retriever against one query from the sample dataset."""
+"""Run a deterministic retriever against the sample dataset."""
 
 from pathlib import Path
 
 from ragbench.core.interfaces import BaseRetriever
 from ragbench.core.models import RetrievedDocument
 from ragbench.datasets import load_dataset
+from ragbench.evaluation import run_retrieval
 
 SAMPLE_DATASET = (
     Path(__file__).resolve().parents[1] / "datasets" / "sample-retrieval.json"
@@ -26,5 +27,7 @@ class ExampleRetriever(BaseRetriever):
 if __name__ == "__main__":
     dataset = load_dataset(SAMPLE_DATASET)
     retriever = ExampleRetriever()
-    for document in retriever.retrieve(dataset.queries[0].query, k=2):
-        print(f"{document.rank}. {document.doc_id}")
+    for query_id, ranking in run_retrieval(dataset, retriever, k=2).items():
+        print(query_id)
+        for document in ranking:
+            print(f"  {document.rank}. {document.doc_id}")

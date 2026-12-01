@@ -14,6 +14,8 @@ class _Record(BaseModel):
 
 
 class RetrievedDocument(_Record):
+    model_config = ConfigDict(revalidate_instances="always")
+
     doc_id: NonBlankString
     rank: PositiveInteger
     score: FiniteScore | None = None

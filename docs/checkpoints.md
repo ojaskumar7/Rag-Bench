@@ -21,3 +21,9 @@ Verified an editable install from a clean Git clone on Python 3.12 using locally
 Added `load_dataset` and the `ragbench dataset validate` command. Both validate the file through the existing Pydantic models. A `DatasetError` identifies the file and supplies read, syntax, or field diagnostics. Field errors within a query include its ID when available. The sample retriever now uses the same loader.
 
 The CLI uses standard-library `argparse` for its first command. Validation runs independently of retrieval. All 26 tests and both Ruff checks passed. The installed command returned status `0` for the sample dataset and status `1` with field diagnostics for invalid data. Checkpoint 3 covers adapter execution.
+
+## Checkpoint 3 · Adapter and retrieval execution
+
+Added `run_retrieval()` to send each query and the requested `k` to a `BaseRetriever` and return validated rankings keyed by query ID. The custom adapter example converts ordered IDs from a search function into standardized records. The runner revalidates each document and checks ranking size, rank order, and ID uniqueness.
+
+Chose to stop at the first failure. `RetrievalError` identifies the failing query and preserves the adapter exception as its cause. The complete suite passed with 39 tests, both Ruff checks passed, and the sample run printed `doc_101` followed by `doc_205` for `q001`. Checkpoint 4 covers retrieval metrics.

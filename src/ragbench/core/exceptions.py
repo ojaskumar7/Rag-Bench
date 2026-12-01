@@ -7,3 +7,11 @@ class RAGBenchError(Exception):
 
 class DatasetError(RAGBenchError):
     """A dataset file could not be read, parsed, or validated."""
+
+
+class RetrievalError(RAGBenchError):
+    """An adapter failed or returned an invalid ranking for a query."""
+
+    def __init__(self, query_id: str, detail: str) -> None:
+        self.query_id = query_id
+        super().__init__(f"query {query_id!r}: {detail}")
