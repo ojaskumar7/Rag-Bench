@@ -3,7 +3,8 @@
 from pathlib import Path
 
 from ragbench.core.interfaces import BaseRetriever
-from ragbench.core.models import Dataset, RetrievedDocument
+from ragbench.core.models import RetrievedDocument
+from ragbench.datasets import load_dataset
 
 SAMPLE_DATASET = (
     Path(__file__).resolve().parents[1] / "datasets" / "sample-retrieval.json"
@@ -23,7 +24,7 @@ class ExampleRetriever(BaseRetriever):
 
 
 if __name__ == "__main__":
-    dataset = Dataset.model_validate_json(SAMPLE_DATASET.read_bytes())
+    dataset = load_dataset(SAMPLE_DATASET)
     retriever = ExampleRetriever()
     for document in retriever.retrieve(dataset.queries[0].query, k=2):
         print(f"{document.rank}. {document.doc_id}")

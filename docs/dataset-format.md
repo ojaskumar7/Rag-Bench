@@ -42,3 +42,13 @@ A `QuerySample` has a unique nonblank string `query_id`, nonblank `query` text, 
 ```
 
 The validator rejects query `q001` at `queries[0].relevant_documents` because ordinary retrieval evaluation requires ground truth for every query.
+
+## Load a dataset from Python
+
+```python
+from ragbench.datasets import load_dataset
+
+dataset = load_dataset("datasets/sample-retrieval.json")
+```
+
+`load_dataset` accepts a string path or `pathlib.Path` and returns a validated `Dataset` from a UTF-8 JSON file. It raises `ragbench.core.exceptions.DatasetError` when reading, parsing, or validating fails. Syntax errors include a line and column. Record errors include field paths and the query ID when available.

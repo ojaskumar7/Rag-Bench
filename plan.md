@@ -626,22 +626,22 @@ separate example project.
 
 Tasks:
 
--   [ ] Implement JSON dataset loader.
--   [ ] Implement schema and semantic validation.
--   [ ] Check unique query IDs.
--   [ ] Check duplicate relevant document IDs.
--   [ ] Validate query text and relevance grades.
--   [ ] Define and enforce empty-ground-truth policy.
--   [ ] Add useful validation errors with query IDs and field paths.
--   [ ] Add `ragbench dataset validate`.
+-   [x] Implement JSON dataset loader.
+-   [x] Implement schema and semantic validation.
+-   [x] Check unique query IDs.
+-   [x] Check duplicate relevant document IDs.
+-   [x] Validate query text and relevance grades.
+-   [x] Define and enforce empty-ground-truth policy.
+-   [x] Add useful validation errors with query IDs and field paths.
+-   [x] Add `ragbench dataset validate`.
 
 **Checkpoint 2 --- Dataset validation works**
 
--   [ ] Valid sample dataset loads into typed models.
--   [ ] Invalid fixtures produce actionable errors.
--   [ ] Dataset validation does not invoke a retriever.
--   [ ] CLI exits with a non-zero status for invalid data.
--   [ ] Tests cover valid, malformed, and edge-case datasets.
+-   [x] Valid sample dataset loads into typed models.
+-   [x] Invalid fixtures produce actionable errors.
+-   [x] Dataset validation does not invoke a retriever.
+-   [x] CLI exits with a non-zero status for invalid data.
+-   [x] Tests cover valid, malformed, and edge-case datasets.
 
 **Exit condition:** dataset problems are caught before an evaluation run
 starts.
@@ -1118,7 +1118,7 @@ standardized document results.
   ------------ -------------------------------------- ---------
   0            Architecture and contracts finalized   Complete
   1            Python package and core models         Complete
-  2            Dataset loader and validation          Planned
+  2            Dataset loader and validation          Complete
   3            Adapter and retrieval execution        Planned
   4            Retrieval metrics verified             Planned
   5            Retrieval-only CLI MVP                 Planned

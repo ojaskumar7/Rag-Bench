@@ -18,6 +18,15 @@ python examples/basic_retriever.py
 The example validates the sample JSON dataset, passes its query to a deterministic
 retriever, and prints the ranked document IDs.
 
+To check a dataset file on its own, run:
+
+```sh
+ragbench dataset validate datasets/sample-retrieval.json
+```
+
+The command prints a summary for a valid file. Dataset failures exit with status
+`1` and print diagnostics to standard error.
+
 Run the project's tests with `uv run pytest`. Run lint and format checks with
 `uv run ruff check` and `uv run ruff format --check`.
 
