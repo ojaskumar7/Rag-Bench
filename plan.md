@@ -508,32 +508,21 @@ is a release blocker.
 
 ``` yaml
 experiment:
-  name: bm25-baseline
-  description: First retrieval baseline
-
+  name: deterministic-baseline
+  description: Retrieval scores for the packaged sample adapter
 dataset:
-  path: datasets/sample-retrieval.json
-
+  path: ../datasets/sample-retrieval.json
 retriever:
   adapter: custom
-  module: examples.basic_retriever
-  class: MyRetrieverAdapter
-
+  module: ragbench.adapters.example
+  class: ExampleRetriever
 evaluation:
   type: retrieval
-  k_values: [1, 3, 5, 10, 20]
-  metrics:
-    - recall
-    - precision
-    - hit_rate
-    - mrr
-    - ndcg
-
+  k_values: [1, 3, 5]
+  metrics: [recall, precision, hit_rate, mrr, ndcg]
 output:
-  directory: results/
-  formats:
-    - terminal
-    - json
+  directory: ../results
+  formats: [terminal, json]
 ```
 
 The config should be validated with typed models. Avoid arbitrary code
@@ -709,28 +698,28 @@ policies.
 
 Tasks:
 
--   [ ] Implement the evaluation orchestration layer.
--   [ ] Add the `ragbench` console-script entry point in
+-   [x] Implement the evaluation orchestration layer.
+-   [x] Add the `ragbench` console-script entry point in
     `pyproject.toml`.
--   [ ] Validate that the installed `ragbench` command works in a clean
+-   [x] Validate that the installed `ragbench` command works in a clean
     environment.
--   [ ] Validate config before starting.
--   [ ] Load dataset and adapter.
--   [ ] Execute retrieval and calculate metrics.
--   [ ] Build a run-level result model.
--   [ ] Render a readable terminal summary.
--   [ ] Export JSON results.
--   [ ] Include per-query results and run metadata.
--   [ ] Add an end-to-end integration test.
+-   [x] Validate config before starting.
+-   [x] Load dataset and adapter.
+-   [x] Execute retrieval and calculate metrics.
+-   [x] Build a run-level result model.
+-   [x] Render a readable terminal summary.
+-   [x] Export JSON results.
+-   [x] Include per-query results and run metadata.
+-   [x] Add an end-to-end integration test.
 
 **Checkpoint 5 --- First usable MVP**
 
--   [ ] One command runs a retrieval evaluation from a config file.
--   [ ] Terminal output shows aggregate metrics.
--   [ ] JSON output contains per-query and aggregate metrics.
--   [ ] Failures are reported clearly.
--   [ ] A fresh environment can install and run the example.
--   [ ] All unit and integration tests pass.
+-   [x] One command runs a retrieval evaluation from a config file.
+-   [x] Terminal output shows aggregate metrics.
+-   [x] JSON output contains per-query and aggregate metrics.
+-   [x] Failures are reported clearly.
+-   [x] A fresh environment can install and run the example.
+-   [x] All unit and integration tests pass.
 
 **Exit condition:** an external developer can evaluate a custom
 retriever without editing RAGBench internals.
@@ -1121,7 +1110,7 @@ standardized document results.
   2            Dataset loader and validation          Complete
   3            Adapter and retrieval execution        Complete
   4            Retrieval metrics verified             Complete
-  5            Retrieval-only CLI MVP                 Planned
+  5            Retrieval-only CLI MVP                 Complete
   6            Run persistence and comparison         Planned
   7            Retrieval v1                           Planned
   8            Generation evaluator                   Future

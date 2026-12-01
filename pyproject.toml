@@ -9,7 +9,7 @@ description = "Adapter-based evaluation toolkit for retrieval-augmented generati
 readme = "README.md"
 requires-python = ">=3.11"
 license = "LicenseRef-All-Rights-Reserved"
-dependencies = ["pydantic>=2.10,<3"]
+dependencies = ["pydantic>=2.10,<3", "PyYAML>=6.0,<7"]
 
 [project.scripts]
 ragbench = "ragbench.cli:main"

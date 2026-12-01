@@ -19,6 +19,10 @@ For the dataset example, an adapter that finds `doc_101` first can return `[Retr
 
 The [custom adapter example](../examples/custom_adapter.py) shows how to turn a search function's ordered document IDs into `RetrievedDocument` records. Keep this translation inside the adapter so the runner can use the same contract for different search backends.
 
+## Configured experiments
+
+`ragbench.evaluation.experiment.run_experiment(config_path)` validates YAML, loads the dataset, imports and constructs the adapter, and runs retrieval once at the largest cutoff. It returns a `RunResult` with the configured metrics and metadata, including the config, dataset identity, package version, and UTC timestamps. The CLI uses that result to render terminal output or write JSON according to the config. JSON uses string keys for cutoffs.
+
 ## Retrieval scoring
 
 Call `ragbench.evaluators.retrieval.evaluate_retrieval(dataset, rankings, k_values)` with the validated rankings returned by `run_retrieval()`. Request `max(k_values)` from the retriever to cover all cutoffs in one pass. Supply distinct positive cutoffs and a ranking for every query. Results expose `per_query[query_id][k][metric]` and `aggregate[k][metric]`. Metric names are `recall`, `precision`, `hit_rate`, `mrr`, and `ndcg`.

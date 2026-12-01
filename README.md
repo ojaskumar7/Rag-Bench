@@ -1,8 +1,27 @@
 # RAGBench
 
 RAGBench is a Python toolkit for evaluating retrieval-augmented generation
-systems through retriever adapters. Its first milestone provides the core
-dataset and retriever contracts.
+systems through retriever adapters. Run a retrieval evaluation from YAML to
+get per-query and aggregate scores.
+
+## Run a retrieval evaluation
+
+From the repository root, install the package and run the sample config.
+
+```sh
+python -m pip install -e .
+ragbench run --config configs/example-retrieval.yaml
+```
+
+The command prints a macro-average table and writes `results/report.json` with
+per-query scores, aggregate scores, and run metadata. Each successful JSON
+export replaces `report.json` in the configured output directory.
+
+Relative dataset and output paths are resolved from the config file's directory.
+To evaluate your retriever, set `retriever.module` and `retriever.class` to an
+importable `BaseRetriever` subclass that can be constructed without arguments.
+Install the module in the same environment or put it on `PYTHONPATH`. Use trusted
+configs because importing the configured adapter executes its Python code.
 
 ## Install and try the contracts
 

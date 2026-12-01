@@ -33,3 +33,11 @@ Chose to stop at the first failure. `RetrievalError` identifies the failing quer
 Implemented Recall, Precision, Hit Rate, MRR, and graded nDCG. The evaluator takes validated rankings and distinct positive cutoffs, then returns per-query scores and macro averages indexed by cutoff. The nDCG calculation scales actual and ideal gains by the same factor to keep large grades finite.
 
 Verified all five metrics against hand-calculated values. Tests cover empty and short rankings, missed relevant IDs, tied native scores, graded and ideal rankings, and macro averages across multiple queries. All 54 tests and both Ruff checks passed. Checkpoint 5 covers CLI orchestration and reports.
+
+## Checkpoint 5 · Retrieval CLI MVP
+
+Added `ragbench run --config` and a sample YAML config. The command validates configuration before importing the adapter, runs retrieval and scoring, and renders the selected metrics. The JSON report includes per-query and aggregate scores, dataset identity, the config, run timestamps, and package version.
+
+Relative dataset and output paths use the config file's directory. The sample adapter ships with the package so the installed CLI can import it directly. The JSON exporter replaces `report.json` atomically. Run history and comparison follow in Checkpoint 6.
+
+All 61 tests and both Ruff checks passed. Integration tests cover an external adapter, invalid config before adapter import, and report output errors. A clean clone and fresh Python 3.12 environment ran the installed command using locally cached dependencies.

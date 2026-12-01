@@ -15,3 +15,11 @@ class RetrievalError(RAGBenchError):
     def __init__(self, query_id: str, detail: str) -> None:
         self.query_id = query_id
         super().__init__(f"query {query_id!r}: {detail}")
+
+
+class ConfigError(RAGBenchError):
+    """The experiment configuration could not be loaded or applied."""
+
+
+class ReportError(RAGBenchError):
+    """An evaluation report could not be saved."""
