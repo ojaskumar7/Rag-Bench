@@ -1,0 +1,62 @@
+"""Store completed retrieval runs in separate directories."""
+
+from contextlib import suppress
+from pathlib import Path
+from uuid import UUID
+
+from pydantic import ValidationError
+
+from ragbench.core.exceptions import ReportError
+from ragbench.evaluation.result import RunResult
+from ragbench.reporting.json_report import write_json_report
+
+DEFAULT_RUNS_DIR = Path("results")
+
+
+def save_run(result: RunResult, directory: Path) -> Path:
+    run_directory = directory / str(result.metadata.run_id)
+    try:
+        run_directory.mkdir(parents=True, exist_ok=False)
+    except OSError as error:
+        raise ReportError(
+            f"could not write report in {str(run_directory)!r}: {error}"
+        ) from error
+
+    try:
+        return write_json_report(result, run_directory)
+    except ReportError:
+        with suppress(OSError):
+            run_directory.rmdir()
+        raise
+
+
+def load_run(run_id: str, directory: Path) -> RunResult:
+    try:
+        identifier = UUID(run_id)
+        if identifier.version != 4 or str(identifier) != run_id:
+            raise ValueError("expected a canonical version 4 UUID")
+    except ValueError as error:
+        raise ReportError(f"invalid run ID {run_id!r}: {error}") from error
+
+    path = directory / str(identifier) / "report.json"
+    try:
+        result = RunResult.model_validate_json(path.read_bytes())
+    except OSError as error:
+        raise ReportError(
+            f"could not read run report {str(path)!r}: {error}"
+        ) from error
+    except ValidationError as error:
+        raise ReportError(
+            f"invalid run report {str(path)!r}: {error.error_count()} validation errors"
+        ) from error
+
+    if result.metadata.run_id != identifier:
+        raise ReportError(f"run ID in {str(path)!r} does not match its directory")
+
+    evaluation = result.metadata.config.evaluation
+    expected_metrics = set(evaluation.metrics)
+    if result.aggregate.keys() != set(evaluation.k_values) or any(
+        scores.keys() != expected_metrics for scores in result.aggregate.values()
+    ):
+        raise ReportError(f"aggregate scores in {str(path)!r} do not match its config")
+    return result

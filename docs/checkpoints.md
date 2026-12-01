@@ -41,3 +41,11 @@ Added `ragbench run --config` and a sample YAML config. The command validates co
 Relative dataset and output paths use the config file's directory. The sample adapter ships with the package so the installed CLI can import it directly. The JSON exporter replaces `report.json` atomically. Run history and comparison follow in Checkpoint 6.
 
 All 61 tests and both Ruff checks passed. Integration tests cover an external adapter, invalid config before adapter import, and report output errors. A clean clone and fresh Python 3.12 environment ran the installed command using locally cached dependencies.
+
+## Checkpoint 6 · Run persistence and comparison
+
+Each completed run has a UUID and records the SHA-256 of the dataset bytes used. JSON reports live under `<output-directory>/<run-id>/report.json`, preserving existing reports. The file store uses JSON directories for this checkpoint. SQLite remains an option if file storage becomes limiting.
+
+Added `report` to reopen a saved summary and `compare` to display baseline and candidate values, score deltas, and configuration or dataset differences. A drop greater than `--max-drop` causes exit status `1` when the dataset hashes match. With different dataset contents, comparison displays the deltas and skips regression checks.
+
+Verified unique reports, reopening, threshold behavior, dataset changes, and invalid report handling. All 63 tests and both Ruff checks passed. The installed CLI saved, reopened, and compared two sample runs. Checkpoint 7 covers retrieval evaluator maturity.

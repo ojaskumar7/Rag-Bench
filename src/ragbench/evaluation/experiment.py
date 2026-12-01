@@ -4,11 +4,12 @@ from datetime import UTC, datetime
 from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
+from uuid import uuid4
 
 from ragbench.core.config import RetrieverConfig, load_run_config
 from ragbench.core.exceptions import ConfigError
 from ragbench.core.interfaces import BaseRetriever
-from ragbench.datasets import load_dataset
+from ragbench.datasets.loader import load_dataset_with_hash
 from ragbench.evaluation.result import RunMetadata, RunResult
 from ragbench.evaluation.runner import run_retrieval
 from ragbench.evaluators.retrieval import evaluate_retrieval
@@ -21,7 +22,7 @@ def run_experiment(config_path: str | Path) -> RunResult:
     config_path = Path(config_path).absolute()
     config = load_run_config(config_path)
     dataset_path = config_path.parent / config.dataset.path
-    dataset = load_dataset(dataset_path)
+    dataset, dataset_sha256 = load_dataset_with_hash(dataset_path)
     retriever = _load_adapter(config.retriever)
     evaluation = config.evaluation
     rankings = run_retrieval(dataset, retriever, max(evaluation.k_values))
@@ -35,11 +36,13 @@ def run_experiment(config_path: str | Path) -> RunResult:
 
     return RunResult(
         metadata=RunMetadata(
+            run_id=uuid4(),
             config=config,
             config_path=config_path,
             dataset_path=dataset_path,
             dataset_name=dataset.dataset_name,
             dataset_version=dataset.version,
+            dataset_sha256=dataset_sha256,
             ragbench_version=version("ragbench"),
             started_at=started_at,
             completed_at=datetime.now(UTC),

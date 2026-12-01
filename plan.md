@@ -730,23 +730,23 @@ retriever without editing RAGBench internals.
 
 Tasks:
 
--   [ ] Assign unique run IDs.
--   [ ] Save run artifacts to a predictable directory.
--   [ ] Record dataset hash, config, package version, timestamps, and
+-   [x] Assign unique run IDs.
+-   [x] Save run artifacts to a predictable directory.
+-   [x] Record dataset hash, config, package version, timestamps, and
     adapter identity.
--   [ ] Implement `ragbench report`.
--   [ ] Implement `ragbench compare`.
--   [ ] Compare metric values across runs.
--   [ ] Flag regressions using user-configurable thresholds.
--   [ ] Consider SQLite only if file-based storage becomes limiting.
+-   [x] Implement `ragbench report`.
+-   [x] Implement `ragbench compare`.
+-   [x] Compare metric values across runs.
+-   [x] Flag regressions using user-configurable thresholds.
+-   [x] Consider SQLite only if file-based storage becomes limiting.
 
 **Checkpoint 6 --- Reproducible experiments**
 
--   [ ] A run can be reopened by ID.
--   [ ] Two runs can be compared on the same dataset.
--   [ ] Dataset or configuration differences are visible.
--   [ ] Regressions are identified without hiding the underlying values.
--   [ ] Results are not overwritten accidentally.
+-   [x] A run can be reopened by ID.
+-   [x] Two runs can be compared on the same dataset.
+-   [x] Dataset or configuration differences are visible.
+-   [x] Regressions are identified without hiding the underlying values.
+-   [x] Results are not overwritten accidentally.
 
 **Exit condition:** RAGBench supports repeatable
 baseline-versus-candidate retrieval experiments.
@@ -1111,7 +1111,7 @@ standardized document results.
   3            Adapter and retrieval execution        Complete
   4            Retrieval metrics verified             Complete
   5            Retrieval-only CLI MVP                 Complete
-  6            Run persistence and comparison         Planned
+  6            Run persistence and comparison         Complete
   7            Retrieval v1                           Planned
   8            Generation evaluator                   Future
   9            Performance evaluator                  Future

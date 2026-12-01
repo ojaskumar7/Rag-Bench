@@ -1,6 +1,7 @@
 """Load a local UTF-8 JSON dataset."""
 
 import json
+from hashlib import sha256
 from pathlib import Path
 from typing import NoReturn
 
@@ -12,9 +13,16 @@ from ragbench.core.models import Dataset
 
 def load_dataset(path: str | Path) -> Dataset:
     """Return a validated dataset or raise DatasetError with file diagnostics."""
+    dataset, _ = load_dataset_with_hash(path)
+    return dataset
+
+
+def load_dataset_with_hash(path: str | Path) -> tuple[Dataset, str]:
+    """Return the dataset and the SHA-256 digest of the exact bytes used."""
     path = Path(path)
     try:
-        text = path.read_text(encoding="utf-8")
+        content = path.read_bytes()
+        text = content.decode("utf-8")
     except OSError as error:
         raise DatasetError(
             f"{str(path)!r}: could not read dataset: {error.strerror}"
@@ -35,13 +43,15 @@ def load_dataset(path: str | Path) -> Dataset:
         raise DatasetError(f"{str(path)!r}: invalid JSON: {error}") from error
 
     try:
-        return Dataset.model_validate(data)
+        dataset = Dataset.model_validate(data)
     except ValidationError as error:
         details = "\n".join(
             _format_issue(issue["loc"], issue["msg"], data)
             for issue in error.errors(include_url=False, include_input=False)
         )
         raise DatasetError(f"{str(path)!r}: invalid dataset\n{details}") from error
+
+    return dataset, sha256(content).hexdigest()
 
 
 def _reject_constant(constant: str) -> NoReturn:

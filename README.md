@@ -13,9 +13,24 @@ python -m pip install -e .
 ragbench run --config configs/example-retrieval.yaml
 ```
 
-The command prints a macro-average table and writes `results/report.json` with
-per-query scores, aggregate scores, and run metadata. Each successful JSON
-export replaces `report.json` in the configured output directory.
+The sample command prints a run ID and macro-average table. With `json` enabled,
+it writes per-query scores, aggregate scores, and run metadata to
+`results/<run-id>/report.json`. Each run has its own report. Reports from before
+Checkpoint 6 remain at `results/report.json`.
+
+Use the IDs printed by two runs to reopen and compare their reports.
+
+```sh
+ragbench report --run-id <run-id>
+ragbench compare <baseline-id> <candidate-id> --max-drop 0.02
+```
+
+Both commands look in `results` under the current directory by default. Use
+`--runs-dir` when the reports are stored elsewhere. Comparison shows baseline
+and candidate scores, signed deltas, and configuration differences. A reported
+regression is a drop greater than `--max-drop` on the same dataset contents and
+causes exit status `1`. The threshold defaults to `0`. Different dataset hashes
+are shown alongside any shared score deltas, and regression checks are skipped.
 
 Relative dataset and output paths are resolved from the config file's directory.
 To evaluate your retriever, set `retriever.module` and `retriever.class` to an

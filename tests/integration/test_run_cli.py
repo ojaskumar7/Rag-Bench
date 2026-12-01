@@ -58,7 +58,8 @@ def test_run_external_adapter_writes_terminal_and_json(config, tmp_path):
     assert "precision" in process.stdout
     assert "ndcg" not in process.stdout
     assert not process.stderr
-    report_path = tmp_path / "config" / "results" / "report.json"
+    run_id = process.stdout.splitlines()[0].removeprefix("Run ID: ")
+    report_path = tmp_path / "config" / "results" / run_id / "report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["aggregate"]["1"] == {"recall": 0.5, "precision": 1.0}
     assert report["aggregate"]["5"] == {"recall": 0.5, "precision": 0.2}

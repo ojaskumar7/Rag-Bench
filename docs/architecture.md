@@ -21,7 +21,9 @@ The [custom adapter example](../examples/custom_adapter.py) shows how to turn a 
 
 ## Configured experiments
 
-`ragbench.evaluation.experiment.run_experiment(config_path)` validates YAML, loads the dataset, imports and constructs the adapter, and runs retrieval once at the largest cutoff. It returns a `RunResult` with the configured metrics and metadata, including the config, dataset identity, package version, and UTC timestamps. The CLI uses that result to render terminal output or write JSON according to the config. JSON uses string keys for cutoffs.
+`ragbench.evaluation.experiment.run_experiment(config_path)` validates YAML, loads the dataset, imports and constructs the adapter, and runs retrieval once at the largest cutoff. It returns a `RunResult` with the configured metrics and metadata, including a UUID, the config and adapter, dataset identity and SHA-256 of the evaluated file bytes, package version, and UTC timestamps. The CLI uses that result to render terminal output or write JSON according to the config. JSON uses string keys for cutoffs.
+
+The file store reserves a new directory for each saved UUID and publishes `report.json` atomically. Reopening a run reads its saved scores and config without importing the adapter or reopening the dataset. A comparison reports shared metrics at matching cutoffs and identifies scores present in only one run. Regression checks use unrounded scores and apply when dataset hashes match.
 
 ## Retrieval scoring
 
