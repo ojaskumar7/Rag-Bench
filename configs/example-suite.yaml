@@ -1,0 +1,27 @@
+experiment:
+  name: sample-unified-suite
+  description: Quality, capacity, and behavioral checks using local adapters
+evaluators:
+  retrieval:
+    config: example-retrieval.yaml
+    thresholds:
+      aggregate.3.recall:
+        min: 1
+  generation:
+    config: example-generation.yaml
+    thresholds:
+      aggregate.deterministic.exact_match.mean:
+        min: 0.5
+  performance:
+    config: example-performance.yaml
+    thresholds:
+      summary.error_rate:
+        max: 0
+  robustness:
+    config: example-robustness.yaml
+    thresholds:
+      summary.overall.failed:
+        max: 0
+output:
+  directory: ../results
+  formats: [terminal, json, html]

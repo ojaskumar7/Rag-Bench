@@ -116,3 +116,20 @@ The packaged suite passed all 11 cases. Verification also covered a deliberate
 mismatch, an adapter error, an invalid reference, preserved reproduction inputs,
 and a saved failure report. All 88 tests and both Ruff checks passed.
 Checkpoint 11 covers unified suites and release work.
+
+## Checkpoint 11 · Unified suites and release preparation
+
+Added a suite manifest for any selection of the four evaluators. Reports retain
+each evaluator's result and configuration beneath a shared run ID. CI gates
+support absolute thresholds and regressions against saved suites. HTML output
+is optional. See [unified suites and CI](suite-and-ci.md).
+
+Added test and build workflows, a manually triggered release workflow, version
+1.0.0 artifacts, a changelog, and a [release runbook](release.md). The wheel and
+source distribution both installed in fresh Python 3.12 environments using
+cached dependencies, ran the sample suite, and reopened the saved report.
+All 92 tests and both Ruff checks passed.
+
+Both PyPI endpoints returned 404 for the proposed name. Name acceptance,
+TestPyPI staging, and production publication still need index-side verification.
+The release awaits the maintainer's license decision and Trusted Publisher setup.

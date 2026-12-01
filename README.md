@@ -40,6 +40,16 @@ importable `BaseRetriever` subclass that can be constructed without arguments.
 Install the module in the same environment or put it on `PYTHONPATH`. Use trusted
 configs because importing the configured adapter executes its Python code.
 
+## Run the full suite
+
+```sh
+ragbench suite --config configs/example-suite.yaml
+```
+
+The suite runs all four sample evaluators, saves their results under one run ID,
+and exits with a nonzero status if a configured gate fails. See the
+[unified suite guide](docs/suite-and-ci.md) for thresholds and CI usage.
+
 ## Install and try the contracts
 
 With Python 3.11 or later, run from the repository root.
@@ -89,4 +99,5 @@ Run the project's tests with `uv run pytest`. Run lint and format checks with
 - [Generation API, datasets, and optional judges](docs/generation-api.md)
 - [Performance workloads and timing boundaries](docs/performance-api.md)
 - [Robustness suites and adapter contract](docs/robustness-api.md)
+- [Build, install, and release procedure](docs/release.md)
 - [Implementation checkpoints](docs/checkpoints.md)

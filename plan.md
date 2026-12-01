@@ -886,41 +886,43 @@ Planned test categories:
 
 Tasks:
 
--   [ ] Allow a run to select multiple evaluator types.
--   [ ] Provide shared run metadata and artifact organization.
--   [ ] Add evaluator-specific configuration validation.
--   [ ] Add suite-level pass/fail thresholds.
--   [ ] Add regression checks for CI.
--   [ ] Add optional HTML report.
--   [ ] Add more integrations based on user demand.
--   [ ] Document installation, adapters, datasets, metrics, and CI
+-   [x] Allow a run to select multiple evaluator types.
+-   [x] Provide shared run metadata and artifact organization.
+-   [x] Add evaluator-specific configuration validation.
+-   [x] Add suite-level pass/fail thresholds.
+-   [x] Add regression checks for CI.
+-   [x] Add optional HTML report.
+-   Additional integrations are deferred pending user demand.
+-   [x] Document installation, adapters, datasets, metrics, and CI
     usage.
--   [ ] Add GitHub Actions for automated tests and package build checks.
--   [ ] Build both wheel and source distributions.
--   [ ] Test installation from the built distributions in a clean
+-   [x] Add GitHub Actions for automated tests and package build checks.
+-   [x] Build both wheel and source distributions.
+-   [x] Test installation from the built distributions in a clean
     environment.
 -   [ ] Verify the chosen package name is available on PyPI; resolve
     naming conflicts before release.
 -   [ ] Configure and test a release on TestPyPI.
 -   [ ] Publish the first stable package release to PyPI.
--   [ ] Document upgrade, version compatibility, and release procedures.
--   [ ] Use semantic versioning and maintain release notes.
--   [ ] Consider Docker distribution only if a concrete deployment or
-    reproducibility need justifies it.
+-   [x] Document upgrade, version compatibility, and release procedures.
+-   [x] Use semantic versioning and maintain release notes.
+-   [x] Considered Docker distribution and deferred it until a concrete deployment or
+    reproducibility need arises.
 
 **Checkpoint 11 --- Unified RAG test harness**
 
--   [ ] One configuration can run selected retrieval, generation,
+-   [x] One configuration can run selected retrieval, generation,
     performance, and robustness suites.
--   [ ] Evaluator outputs remain separately interpretable.
--   [ ] CI can fail on configured regressions or thresholds.
--   [ ] Reports link results to exact datasets and configurations.
--   [ ] Core use remains possible without installing optional
+-   [x] Evaluator outputs remain separately interpretable.
+-   [x] CI can fail on configured regressions or thresholds.
+-   [x] Reports link results to exact datasets and configurations.
+-   [x] Core use remains possible without installing optional
     integrations.
 -   [ ] A user can install the released package from PyPI and run the
     documented CLI workflow.
--   [ ] Wheel and source distributions install successfully.
--   [ ] Release checks and publishing steps are documented and repeatable.
+-   [x] Wheel and source distributions install successfully.
+-   [x] Release checks and publishing steps are documented and repeatable.
+
+Local implementation and package checks are complete. Index publication remains pending.
 
 ------------------------------------------------------------------------
 
@@ -1116,7 +1118,7 @@ standardized document results.
   8            Generation evaluator                   Complete
   9            Performance evaluator                  Complete
   10           Robustness evaluator                   Complete
-  11           Unified RAG framework and PyPI release Future
+  11           Unified RAG framework and PyPI release Publication pending
 
 **Guiding rule:** Build a reliable retrieval testing tool first, but
 preserve the contracts and experiment lifecycle needed to grow it into a

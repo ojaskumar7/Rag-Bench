@@ -10,16 +10,14 @@ from ragbench.datasets import load_dataset
 from ragbench.evaluation.configured import run_configured_experiment
 from ragbench.evaluation.result import RunResult
 from ragbench.generation import load_generation_dataset
-from ragbench.generation.experiment import GenerationRunResult
-from ragbench.performance.experiment import PerformanceRunResult
 from ragbench.reporting.comparison import render_comparison
-from ragbench.reporting.generation import render_generation
-from ragbench.reporting.performance import render_performance
-from ragbench.reporting.robustness import render_robustness
-from ragbench.reporting.terminal import render_terminal
+from ragbench.reporting.render import render_evaluator
+from ragbench.reporting.suite import render_suite, render_suite_html
 from ragbench.robustness import load_robustness_suite
 from ragbench.robustness.experiment import RobustnessRunResult
 from ragbench.storage.file_store import DEFAULT_RUNS_DIR, SavedRun, load_run, save_run
+from ragbench.suite.models import SuiteRunResult
+from ragbench.suite.runner import run_suite
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -38,6 +36,11 @@ def main(argv: list[str] | None = None) -> int:
         "--config", type=Path, required=True, help="Path to the YAML config"
     )
     run.set_defaults(handler=_run)
+    suite = commands.add_parser("suite", help="Run a suite with CI thresholds")
+    suite.add_argument(
+        "--config", type=Path, required=True, help="Path to the suite YAML"
+    )
+    suite.set_defaults(handler=_run_suite)
     report = commands.add_parser("report", help="Reopen a saved evaluation")
     report.add_argument(
         "--run-id", required=True, help="ID printed when saving the run"
@@ -76,16 +79,7 @@ def _validate_dataset(args: argparse.Namespace) -> None:
 
 def _run(args: argparse.Namespace) -> int:
     result = run_configured_experiment(args.config)
-    output = result.metadata.config.output
-    report_path = None
-    if "json" in output.formats:
-        directory = result.metadata.config_path.parent / output.directory
-        report_path = save_run(result, directory)
-    print(f"Run ID: {result.metadata.run_id}")
-    if "terminal" in output.formats:
-        _print_report(result)
-    if report_path is not None:
-        print(f"JSON report written to {report_path}")
+    _publish(result)
     if isinstance(result, RobustnessRunResult):
         counts = result.summary.overall
         if counts.failed or counts.errors:
@@ -100,19 +94,47 @@ def _run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_suite(args: argparse.Namespace) -> int:
+    result = run_suite(args.config)
+    _publish(result)
+    if not result.passed:
+        print(
+            "Suite failed. See evaluator details and threshold results.",
+            file=sys.stderr,
+        )
+    return int(not result.passed)
+
+
+def _publish(result: SavedRun) -> None:
+    output = result.metadata.config.output
+    report_path = None
+    html = (
+        render_suite_html(result)
+        if isinstance(result, SuiteRunResult) and "html" in output.formats
+        else None
+    )
+    if "json" in output.formats or html is not None:
+        directory = result.metadata.config_path.parent / output.directory
+        report_path = save_run(result, directory, html=html)
+    print(f"Run ID: {result.metadata.run_id}")
+    if "terminal" in output.formats:
+        _print_report(result)
+    if report_path is not None:
+        print(f"JSON report written to {report_path}")
+    if report_path is not None and html is not None:
+        print(f"HTML report written to {report_path.with_suffix('.html')}")
+
+
 def _report(args: argparse.Namespace) -> None:
     _print_report(load_run(args.run_id, args.runs_dir))
 
 
 def _print_report(result: SavedRun) -> None:
-    if isinstance(result, GenerationRunResult):
-        print(render_generation(result))
-    elif isinstance(result, PerformanceRunResult):
-        print(render_performance(result))
-    elif isinstance(result, RobustnessRunResult):
-        print(render_robustness(result))
-    else:
-        print(render_terminal(result))
+    print(
+        render_suite(result)
+        if isinstance(result, SuiteRunResult)
+        else render_evaluator(result)
+    )
 
 
 def _compare(args: argparse.Namespace) -> int:

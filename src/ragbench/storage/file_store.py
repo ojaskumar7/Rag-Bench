@@ -7,18 +7,17 @@ from uuid import UUID
 from pydantic import TypeAdapter, ValidationError
 
 from ragbench.core.exceptions import ReportError
+from ragbench.evaluation.configured import EvaluatorRun
 from ragbench.evaluation.result import RunResult
-from ragbench.generation.experiment import GenerationRunResult
-from ragbench.performance.experiment import PerformanceRunResult
-from ragbench.reporting.json_report import write_json_report
-from ragbench.robustness.experiment import RobustnessRunResult
+from ragbench.reporting.json_report import write_json_report, write_report
+from ragbench.suite.models import SuiteRunResult
 
 DEFAULT_RUNS_DIR = Path("results")
-SavedRun = RunResult | GenerationRunResult | PerformanceRunResult | RobustnessRunResult
+SavedRun = EvaluatorRun | SuiteRunResult
 _saved_run = TypeAdapter(SavedRun)
 
 
-def save_run(result: SavedRun, directory: Path) -> Path:
+def save_run(result: SavedRun, directory: Path, *, html: str | None = None) -> Path:
     run_directory = directory / str(result.metadata.run_id)
     try:
         run_directory.mkdir(parents=True, exist_ok=False)
@@ -27,10 +26,14 @@ def save_run(result: SavedRun, directory: Path) -> Path:
             f"could not write report in {str(run_directory)!r}: {error}"
         ) from error
 
+    html_path = run_directory / "report.html"
     try:
+        if html is not None:
+            write_report(html_path, html)
         return write_json_report(result, run_directory)
     except ReportError:
         with suppress(OSError):
+            html_path.unlink(missing_ok=True)
             run_directory.rmdir()
         raise
 

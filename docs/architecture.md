@@ -48,3 +48,5 @@ Generation shares the configured run, dataset hashing, and saved report lifecycl
 Performance runs share the artifact lifecycle and report raw request observations, workload settings, environment details, and measured summaries. See [performance workloads and timing boundaries](performance-api.md).
 
 Robustness suites share the artifact lifecycle and report labeled behavioral checks with reproduction inputs and outputs. See the [robustness suite format](robustness-api.md).
+
+Unified suites validate child configs before execution and store distinct evaluator results in one shared suite report. See [unified suites and CI](suite-and-ci.md).
