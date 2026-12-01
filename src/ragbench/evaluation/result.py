@@ -2,8 +2,9 @@
 
 from datetime import datetime
 from pathlib import Path
+from typing import Literal
 
-from pydantic import UUID4, BaseModel, ConfigDict
+from pydantic import UUID4, BaseModel, ConfigDict, Field, JsonValue
 
 from ragbench.core.config import RunConfig
 from ragbench.evaluators.retrieval.evaluator import ScoresByK
@@ -23,9 +24,26 @@ class RunMetadata(BaseModel):
     aggregation: str = "macro"
 
 
+class QueryFailure(BaseModel):
+    kind: Literal["timeout", "retrieval"]
+    message: str
+
+
+class TagSlice(BaseModel):
+    query_count: int
+    aggregate: ScoresByK
+
+
 class RunResult(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
 
     metadata: RunMetadata
     per_query: dict[str, ScoresByK]
     aggregate: ScoresByK
+    failures: dict[str, QueryFailure] = Field(default_factory=dict)
+    skipped: dict[str, str] = Field(default_factory=dict)
+    slices: dict[str, TagSlice] = Field(default_factory=dict)
+    query_metadata: dict[str, dict[str, JsonValue]] = Field(default_factory=dict)
+    document_metadata: dict[str, dict[str, dict[str, JsonValue]]] = Field(
+        default_factory=dict
+    )

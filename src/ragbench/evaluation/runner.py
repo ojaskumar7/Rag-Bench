@@ -4,7 +4,7 @@ from pydantic import ValidationError
 
 from ragbench.core.exceptions import RetrievalError
 from ragbench.core.interfaces import BaseRetriever
-from ragbench.core.models import Dataset, RetrievedDocument
+from ragbench.core.models import Dataset, QuerySample, RetrievedDocument
 
 
 def run_retrieval(
@@ -16,19 +16,30 @@ def run_retrieval(
 
     rankings: dict[str, list[RetrievedDocument]] = {}
     for sample in dataset.queries:
-        try:
-            results = retriever.retrieve(sample.query, k)
-        except Exception as error:
-            raise RetrievalError(
-                sample.query_id, f"adapter raised {type(error).__name__}: {error}"
-            ) from error
-
-        try:
-            rankings[sample.query_id] = _validate_ranking(results, k)
-        except ValueError as error:
-            raise RetrievalError(sample.query_id, str(error)) from error
-
+        rankings[sample.query_id] = retrieve_query(sample, retriever, k)
     return rankings
+
+
+def retrieve_query(
+    sample: QuerySample,
+    retriever: BaseRetriever,
+    k: int,
+    timeout_seconds: float | None = None,
+) -> list[RetrievedDocument]:
+    try:
+        if timeout_seconds is None:
+            results = retriever.retrieve(sample.query, k)
+        else:
+            results = retriever.retrieve_with_timeout(sample.query, k, timeout_seconds)
+    except Exception as error:
+        raise RetrievalError(
+            sample.query_id, f"adapter raised {type(error).__name__}: {error}"
+        ) from error
+
+    try:
+        return _validate_ranking(results, k)
+    except ValueError as error:
+        raise RetrievalError(sample.query_id, str(error)) from error
 
 
 def _validate_ranking(results: object, k: int) -> list[RetrievedDocument]:

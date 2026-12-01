@@ -57,7 +57,7 @@ def _validate_dataset(args: argparse.Namespace) -> None:
     print(f"Valid dataset {result.dataset_name!r} (version {result.version}).")
 
 
-def _run(args: argparse.Namespace) -> None:
+def _run(args: argparse.Namespace) -> int:
     result = run_experiment(args.config)
     output = result.metadata.config.output
     report_path = None
@@ -69,6 +69,10 @@ def _run(args: argparse.Namespace) -> None:
         print(render_terminal(result))
     if report_path is not None:
         print(f"JSON report written to {report_path}")
+    if result.failures and not result.per_query:
+        print("No queries scored because retrieval failed.", file=sys.stderr)
+        return 1
+    return 0
 
 
 def _report(args: argparse.Namespace) -> None:

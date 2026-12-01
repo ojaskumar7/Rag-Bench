@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from examples.basic_retriever import SAMPLE_DATASET
+from ragbench.core.config import RunConfig
 
 SAMPLE_CONFIG = SAMPLE_DATASET.parent.parent / "configs" / "example-retrieval.yaml"
 
@@ -64,7 +65,9 @@ def test_run_external_adapter_writes_terminal_and_json(config, tmp_path):
     assert report["aggregate"]["1"] == {"recall": 0.5, "precision": 1.0}
     assert report["aggregate"]["5"] == {"recall": 0.5, "precision": 0.2}
     assert report["per_query"]["q001"] == report["aggregate"]
-    assert report["metadata"]["config"] == config
+    assert report["metadata"]["config"] == RunConfig.model_validate(config).model_dump(
+        by_alias=True
+    )
     assert report["metadata"]["dataset_version"] == "1.0"
     assert report["metadata"]["aggregation"] == "macro"
 

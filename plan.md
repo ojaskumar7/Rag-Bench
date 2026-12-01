@@ -757,26 +757,27 @@ baseline-versus-candidate retrieval experiments.
 
 Tasks:
 
--   [ ] Add query-level filtering and result slicing by tags.
--   [ ] Support optional metadata in query and retrieved-document
+-   [x] Add query-level filtering and result slicing by tags.
+-   [x] Support optional metadata in query and retrieved-document
     records.
--   [ ] Add custom metric registration.
--   [ ] Add optional batch retrieval if useful.
--   [ ] Define timeout and partial-failure behavior.
--   [ ] Add one real integration example, selected by implementation
+-   [x] Add custom metric registration.
+-   Deferred optional batch retrieval. The synchronous contract covers
+    the retrieval v1 use cases.
+-   [x] Define timeout and partial-failure behavior.
+-   [x] Add one real integration example, selected by implementation
     convenience.
--   [ ] Document adapter development and metric extension.
--   [ ] Define and document the stable public Python API that users and
+-   [x] Document adapter development and metric extension.
+-   [x] Define and document the stable public Python API that users and
     custom adapters are expected to import.
--   [ ] Add compatibility tests for the documented public imports.
+-   [x] Add compatibility tests for the documented public imports.
 
 **Checkpoint 7 --- Retrieval v1**
 
--   [ ] Custom adapters are documented and tested.
--   [ ] Custom metrics can be added without editing the runner.
--   [ ] Evaluation slices can be inspected.
--   [ ] Failures and skipped queries are represented explicitly.
--   [ ] Public APIs and configuration are documented.
+-   [x] Custom adapters are documented and tested.
+-   [x] Custom metrics can be added without editing the runner.
+-   [x] Evaluation slices can be inspected.
+-   [x] Failures and skipped queries are represented explicitly.
+-   [x] Public APIs and configuration are documented.
 
 **Exit condition:** retrieval evaluation is a stable, independently
 useful release.
@@ -1112,7 +1113,7 @@ standardized document results.
   4            Retrieval metrics verified             Complete
   5            Retrieval-only CLI MVP                 Complete
   6            Run persistence and comparison         Complete
-  7            Retrieval v1                           Planned
+  7            Retrieval v1                           Complete
   8            Generation evaluator                   Future
   9            Performance evaluator                  Future
   10           Robustness evaluator                   Future

@@ -23,7 +23,7 @@ The [custom adapter example](../examples/custom_adapter.py) shows how to turn a 
 
 `ragbench.evaluation.experiment.run_experiment(config_path)` validates YAML, loads the dataset, imports and constructs the adapter, and runs retrieval once at the largest cutoff. It returns a `RunResult` with the configured metrics and metadata, including a UUID, the config and adapter, dataset identity and SHA-256 of the evaluated file bytes, package version, and UTC timestamps. The CLI uses that result to render terminal output or write JSON according to the config. JSON uses string keys for cutoffs.
 
-The file store reserves a new directory for each saved UUID and publishes `report.json` atomically. Reopening a run reads its saved scores and config without importing the adapter or reopening the dataset. A comparison reports shared metrics at matching cutoffs and identifies scores present in only one run. Regression checks use unrounded scores and apply when dataset hashes match.
+The file store reserves a new directory for each saved UUID and publishes `report.json` atomically. Reopening a run reads its saved scores and config without importing the adapter or reopening the dataset. A comparison reports shared metrics at matching cutoffs and identifies scores present in only one run. Regression checks use unrounded scores and require matching dataset hashes, scored query IDs, and metric definitions.
 
 ## Retrieval scoring
 
@@ -40,3 +40,5 @@ Compute each metric for every configured positive `K`, using at most the first `
 | nDCG@K | `DCG@K / IDCG@K`. DCG sums `(2^grade - 1) / log2(rank + 1)` over returned results in the prefix. Unjudged IDs have grade zero. IDCG applies the same formula to ground-truth grades in descending order, truncated at K. |
 
 Missing relevant documents contribute no hits. Score ties follow the returned order. Duplicate result IDs invalidate the ranking. A valid empty ranking scores zero on every metric. Each aggregate is the arithmetic mean of valid per-query scores for the same metric and cutoff. A run with no valid scores has no aggregate score for that metric. Report failed queries with diagnostics. Use hand-calculated cases to verify the formulas at the metrics checkpoint.
+
+The [retrieval v1 API](retrieval-api.md) documents tag filters and slices, opt-in metadata, adapter timeouts, and custom metrics.

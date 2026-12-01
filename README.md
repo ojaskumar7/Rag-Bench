@@ -28,9 +28,10 @@ ragbench compare <baseline-id> <candidate-id> --max-drop 0.02
 Both commands look in `results` under the current directory by default. Use
 `--runs-dir` when the reports are stored elsewhere. Comparison shows baseline
 and candidate scores, signed deltas, and configuration differences. A reported
-regression is a drop greater than `--max-drop` on the same dataset contents and
-causes exit status `1`. The threshold defaults to `0`. Different dataset hashes
-are shown alongside any shared score deltas, and regression checks are skipped.
+regression is a drop greater than `--max-drop` for matching dataset contents,
+scored query IDs, and metric definitions. A regression causes exit status `1`.
+The threshold defaults to `0`. The comparison still shows shared score deltas
+when inputs differ.
 
 Relative dataset and output paths are resolved from the config file's directory.
 To evaluate your retriever, set `retriever.module` and `retriever.class` to an
@@ -83,4 +84,5 @@ Run the project's tests with `uv run pytest`. Run lint and format checks with
 
 - [Retriever contract and scoring policies](docs/architecture.md)
 - [Dataset format](docs/dataset-format.md)
+- [Retrieval v1 API, configuration, and extensions](docs/retrieval-api.md)
 - [Implementation checkpoints](docs/checkpoints.md)

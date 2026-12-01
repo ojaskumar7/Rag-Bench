@@ -23,3 +23,7 @@ class ConfigError(RAGBenchError):
 
 class ReportError(RAGBenchError):
     """An evaluation report could not be saved."""
+
+
+class MetricError(RAGBenchError):
+    """A custom metric failed to return a valid score."""

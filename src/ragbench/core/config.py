@@ -10,7 +10,7 @@ from yaml import YAMLError
 from ragbench.core.exceptions import ConfigError
 from ragbench.core.models import NonBlankString, PositiveInteger
 
-MetricName = Literal["recall", "precision", "hit_rate", "mrr", "ndcg"]
+BUILTIN_METRICS = ("recall", "precision", "hit_rate", "mrr", "ndcg")
 OutputFormat = Literal["terminal", "json"]
 ModuleName = Annotated[
     str, StringConstraints(pattern=r"^[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)*$")
@@ -36,12 +36,18 @@ class RetrieverConfig(_ConfigModel):
     adapter: Literal["custom"]
     module: ModuleName
     class_name: ClassName = Field(alias="class")
+    timeout_seconds: Annotated[float, Field(gt=0, allow_inf_nan=False)] | None = None
 
 
 class EvaluationConfig(_ConfigModel):
     type: Literal["retrieval"]
     k_values: Annotated[list[PositiveInteger], Field(min_length=1)]
-    metrics: Annotated[list[MetricName], Field(min_length=1)]
+    metrics: Annotated[list[ClassName], Field(min_length=1)]
+    custom_metrics: dict[ClassName, ModuleName] = Field(default_factory=dict)
+    include_tags: list[NonBlankString] = Field(default_factory=list)
+    slice_by_tag: bool = False
+    include_metadata: bool = False
+    on_error: Literal["raise", "continue"] = "raise"
 
 
 class OutputConfig(_ConfigModel):
@@ -77,7 +83,20 @@ def load_run_config(path: Path) -> RunConfig:
         ("evaluation.k_values", config.evaluation.k_values),
         ("evaluation.metrics", config.evaluation.metrics),
         ("output.formats", config.output.formats),
+        ("evaluation.include_tags", config.evaluation.include_tags),
     ):
         if len(values) != len(set(values)):
             raise ConfigError(f"invalid config {str(path)!r}: {field} must be unique")
+    custom = config.evaluation.custom_metrics
+    for name, reference in custom.items():
+        if name in BUILTIN_METRICS or "." not in reference:
+            raise ConfigError(
+                f"invalid config {str(path)!r}: evaluation.custom_metrics.{name} "
+                "must use a new name and a module.function reference"
+            )
+    for index, name in enumerate(config.evaluation.metrics):
+        if name not in BUILTIN_METRICS and name not in custom:
+            raise ConfigError(
+                f"invalid config {str(path)!r}: evaluation.metrics.{index}: unknown metric {name!r}"
+            )
     return config

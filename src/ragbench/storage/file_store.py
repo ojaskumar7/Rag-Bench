@@ -55,8 +55,15 @@ def load_run(run_id: str, directory: Path) -> RunResult:
 
     evaluation = result.metadata.config.evaluation
     expected_metrics = set(evaluation.metrics)
-    if result.aggregate.keys() != set(evaluation.k_values) or any(
-        scores.keys() != expected_metrics for scores in result.aggregate.values()
+    expected_cutoffs = set(evaluation.k_values) if result.per_query else set()
+    for aggregate in (
+        result.aggregate,
+        *(slice_.aggregate for slice_ in result.slices.values()),
     ):
-        raise ReportError(f"aggregate scores in {str(path)!r} do not match its config")
+        if aggregate.keys() != expected_cutoffs or any(
+            scores.keys() != expected_metrics for scores in aggregate.values()
+        ):
+            raise ReportError(
+                f"aggregate scores in {str(path)!r} do not match its config"
+            )
     return result

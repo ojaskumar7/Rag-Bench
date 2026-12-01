@@ -22,6 +22,9 @@ def render_comparison(
                 "Regression checks skipped because dataset contents differ.",
             ]
         )
+    same_queries = baseline.per_query.keys() == candidate.per_query.keys()
+    if not same_queries:
+        lines.append("Regression checks skipped because scored query IDs differ.")
     if base.ragbench_version != other.ragbench_version:
         lines.append(
             f"RAGBench version differs: {base.ragbench_version} -> {other.ragbench_version}"
@@ -52,10 +55,22 @@ def render_comparison(
 
             comparable = True
             delta = Decimal(str(right)) - Decimal(str(left))
-            regression = same_dataset and delta < -max_drop
+            same_metric = base.config.evaluation.custom_metrics.get(
+                metric
+            ) == other.config.evaluation.custom_metrics.get(metric)
+            regression = (
+                same_dataset and same_queries and same_metric and delta < -max_drop
+            )
             regressed |= regression
             lines.append(
-                f"{row} {delta:>+10.4f}" + ("  regression" if regression else "")
+                f"{row} {delta:>+10.4f}"
+                + (
+                    "  regression"
+                    if regression
+                    else "  metric definition changed"
+                    if not same_metric
+                    else ""
+                )
             )
 
     if not comparable:

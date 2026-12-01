@@ -49,3 +49,22 @@ Each completed run has a UUID and records the SHA-256 of the dataset bytes used.
 Added `report` to reopen a saved summary and `compare` to display baseline and candidate values, score deltas, and configuration or dataset differences. A drop greater than `--max-drop` causes exit status `1` when the dataset hashes match. With different dataset contents, comparison displays the deltas and skips regression checks.
 
 Verified unique reports, reopening, threshold behavior, dataset changes, and invalid report handling. All 63 tests and both Ruff checks passed. The installed CLI saved, reopened, and compared two sample runs. Checkpoint 7 covers retrieval evaluator maturity.
+
+## Checkpoint 7 · Retrieval v1
+
+Added tag filters, macro-average tag slices, optional metadata export, and
+per-evaluation custom metrics. Configured runs retain fail-fast behavior by
+default. Continue mode records query failures and skips explicitly. Timed
+retrieval delegates deadline enforcement to the adapter. Regression checks
+require matching scored query IDs and metric definitions as well as dataset
+contents.
+
+Documented the stable top-level Python imports, configuration, and extension
+contracts in [Retrieval v1 API](retrieval-api.md). The SQLite FTS5 example uses
+a real full-text index and returns ranked sample documents. Batch retrieval
+remains optional and was deferred.
+
+Verified stable imports, report round trips, default and continue failure
+policies, score slices, metadata, custom metrics, comparison behavior, and a
+timed SQLite search. All 72 tests and both Ruff checks passed. The SQLite
+example returned Recall@1 of 0.5 and Recall@3 of 1.0.
