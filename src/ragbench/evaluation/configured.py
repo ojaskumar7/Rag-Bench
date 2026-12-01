@@ -11,9 +11,16 @@ from ragbench.generation.experiment import (
     GenerationRunResult,
     run_generation_experiment,
 )
+from ragbench.performance.config import PerformanceRunConfig
+from ragbench.performance.experiment import (
+    PerformanceRunResult,
+    run_performance_experiment,
+)
 
 
-def run_configured_experiment(config_path: Path) -> RunResult | GenerationRunResult:
+def run_configured_experiment(
+    config_path: Path,
+) -> RunResult | GenerationRunResult | PerformanceRunResult:
     config_path = config_path.absolute()
     data = read_config(config_path)
     evaluation = data.get("evaluation") if isinstance(data, dict) else None
@@ -24,6 +31,9 @@ def run_configured_experiment(config_path: Path) -> RunResult | GenerationRunRes
                 f"invalid config {str(config_path)!r}: output.formats must be unique"
             )
         return run_generation_experiment(config_path, config)
+    if isinstance(evaluation, dict) and evaluation.get("type") == "performance":
+        config = validate_config(config_path, data, PerformanceRunConfig)
+        return run_performance_experiment(config_path, config)
     return run_retrieval_experiment(
         config_path, validate_retrieval_config(config_path, data)
     )

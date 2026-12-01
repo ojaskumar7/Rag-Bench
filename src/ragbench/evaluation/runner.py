@@ -37,12 +37,12 @@ def retrieve_query(
         ) from error
 
     try:
-        return _validate_ranking(results, k)
+        return validate_ranking(results, k)
     except ValueError as error:
         raise RetrievalError(sample.query_id, str(error)) from error
 
 
-def _validate_ranking(results: object, k: int) -> list[RetrievedDocument]:
+def validate_ranking(results: object, k: int) -> list[RetrievedDocument]:
     if not isinstance(results, list):
         raise ValueError("adapter must return a list of RetrievedDocument objects")
     if len(results) > k:

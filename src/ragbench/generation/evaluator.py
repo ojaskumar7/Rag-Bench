@@ -14,6 +14,7 @@ from ragbench.generation.models import (
     GenerationSample,
     JudgeAssessment,
     JudgeSettings,
+    validate_answer,
 )
 
 
@@ -54,10 +55,7 @@ def evaluate_generation(
     judged: dict[str, list[float]] = defaultdict(list)
     for sample in dataset.queries:
         try:
-            output = generator.generate(sample.query)
-            if not isinstance(output, Answer):
-                raise TypeError("generator must return an Answer")
-            output = Answer.model_validate(output)
+            output = validate_answer(generator.generate(sample.query))
         except Exception as error:
             raise GenerationError(
                 f"generator failed for query {sample.query_id!r}: {type(error).__name__}: {error}"

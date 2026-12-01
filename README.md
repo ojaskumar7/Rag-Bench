@@ -87,4 +87,5 @@ Run the project's tests with `uv run pytest`. Run lint and format checks with
 - [Dataset format](docs/dataset-format.md)
 - [Retrieval v1 API, configuration, and extensions](docs/retrieval-api.md)
 - [Generation API, datasets, and optional judges](docs/generation-api.md)
+- [Performance workloads and timing boundaries](docs/performance-api.md)
 - [Implementation checkpoints](docs/checkpoints.md)

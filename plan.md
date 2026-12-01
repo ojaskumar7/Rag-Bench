@@ -827,23 +827,23 @@ Planned tests and metrics:
 
 Planned measurements:
 
--   [ ] Retrieval latency.
--   [ ] Generation latency and end-to-end latency where supported.
--   [ ] p50, p95, and p99 latency.
--   [ ] Throughput and requests per second.
--   [ ] Concurrent request behavior.
--   [ ] Timeout and error rates.
--   [ ] Token usage and estimated cost when the adapter exposes them.
--   [ ] Warm-up runs and repeated measurements.
--   [ ] Load profiles and configurable concurrency.
+-   [x] Retrieval latency.
+-   [x] Generation latency and end-to-end latency where supported.
+-   [x] p50, p95, and p99 latency.
+-   [x] Throughput and requests per second.
+-   [x] Concurrent request behavior.
+-   [x] Timeout and error rates.
+-   [x] Token usage and estimated cost when the adapter exposes them.
+-   [x] Warm-up runs and repeated measurements.
+-   [x] Load profiles and configurable concurrency.
 
 **Checkpoint 9 --- Performance tests are reproducible**
 
--   [ ] Measurement boundaries are documented.
--   [ ] Warm-up and measured iterations are separated.
--   [ ] Percentiles are calculated from raw observations.
--   [ ] Concurrency settings and environment metadata are recorded.
--   [ ] Performance reports distinguish errors, timeouts, and successful
+-   [x] Measurement boundaries are documented.
+-   [x] Warm-up and measured iterations are separated.
+-   [x] Percentiles are calculated from raw observations.
+-   [x] Concurrency settings and environment metadata are recorded.
+-   [x] Performance reports distinguish errors, timeouts, and successful
     requests.
 
 Performance comparisons should record hardware, network, model, and
@@ -1115,7 +1115,7 @@ standardized document results.
   6            Run persistence and comparison         Complete
   7            Retrieval v1                           Complete
   8            Generation evaluator                   Complete
-  9            Performance evaluator                  Future
+  9            Performance evaluator                  Complete
   10           Robustness evaluator                   Future
   11           Unified RAG framework and PyPI release Future
 

@@ -90,3 +90,9 @@ class JudgeAssessment(_Record):
     correctness: Judgment
     groundedness: Judgment
     relevance: Judgment
+
+
+def validate_answer(output: object) -> Answer:
+    if not isinstance(output, Answer):
+        raise TypeError("generator must return an Answer")
+    return Answer.model_validate(output)

@@ -11,10 +11,12 @@ from ragbench.evaluation.configured import run_configured_experiment
 from ragbench.evaluation.result import RunResult
 from ragbench.generation import load_generation_dataset
 from ragbench.generation.experiment import GenerationRunResult
+from ragbench.performance.experiment import PerformanceRunResult
 from ragbench.reporting.comparison import render_comparison
 from ragbench.reporting.generation import render_generation
+from ragbench.reporting.performance import render_performance
 from ragbench.reporting.terminal import render_terminal
-from ragbench.storage.file_store import DEFAULT_RUNS_DIR, load_run, save_run
+from ragbench.storage.file_store import DEFAULT_RUNS_DIR, SavedRun, load_run, save_run
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -87,9 +89,11 @@ def _report(args: argparse.Namespace) -> None:
     _print_report(load_run(args.run_id, args.runs_dir))
 
 
-def _print_report(result: RunResult | GenerationRunResult) -> None:
+def _print_report(result: SavedRun) -> None:
     if isinstance(result, GenerationRunResult):
         print(render_generation(result))
+    elif isinstance(result, PerformanceRunResult):
+        print(render_performance(result))
     else:
         print(render_terminal(result))
 

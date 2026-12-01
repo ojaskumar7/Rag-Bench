@@ -85,3 +85,17 @@ The labeled example produced exact match of 0.5 across two queries, citation
 validity of 0.75 across two answers, and abstention accuracy of 1.0 across
 three queries. All 78 tests and both Ruff checks passed. Checkpoint 9 covers
 performance evaluation.
+
+## Checkpoint 9 · Performance evaluation
+
+Added retrieval, generation, and composed pipeline workloads with separate
+warm-up and measured phases, repeated dataset passes, and configurable steady
+or burst concurrency. Reports retain each request observation and summarize
+successful latency, total and successful throughput, errors, timeouts, and
+available usage. Adapter calls use cooperative timeout enforcement.
+
+The [performance guide](performance-api.md) documents timing boundaries,
+workload settings, and environment metadata. Verified percentile interpolation,
+actual worker overlap, ordered observations, timeout and error accounting,
+usage totals, and CLI report persistence. All 83 tests and both Ruff checks
+passed. Checkpoint 10 covers robustness evaluation.

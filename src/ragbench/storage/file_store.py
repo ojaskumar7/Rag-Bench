@@ -1,4 +1,4 @@
-"""Store completed retrieval runs in separate directories."""
+"""Store completed runs in separate directories."""
 
 from contextlib import suppress
 from pathlib import Path
@@ -9,10 +9,11 @@ from pydantic import TypeAdapter, ValidationError
 from ragbench.core.exceptions import ReportError
 from ragbench.evaluation.result import RunResult
 from ragbench.generation.experiment import GenerationRunResult
+from ragbench.performance.experiment import PerformanceRunResult
 from ragbench.reporting.json_report import write_json_report
 
 DEFAULT_RUNS_DIR = Path("results")
-SavedRun = RunResult | GenerationRunResult
+SavedRun = RunResult | GenerationRunResult | PerformanceRunResult
 _saved_run = TypeAdapter(SavedRun)
 
 
@@ -56,7 +57,7 @@ def load_run(run_id: str, directory: Path) -> SavedRun:
     if result.metadata.run_id != identifier:
         raise ReportError(f"run ID in {str(path)!r} does not match its directory")
 
-    if isinstance(result, GenerationRunResult):
+    if not isinstance(result, RunResult):
         return result
 
     evaluation = result.metadata.config.evaluation

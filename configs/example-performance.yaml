@@ -1,0 +1,22 @@
+experiment:
+  name: sample-retrieval-performance
+  description: Local retrieval benchmark with a packaged adapter
+dataset:
+  path: ../datasets/sample-retrieval.json
+retriever:
+  module: ragbench.adapters.example
+  class: ExampleRetriever
+evaluation:
+  type: performance
+  mode: retrieval
+  k: 3
+  iterations: 5
+  warmup_iterations: 2
+  concurrency: 2
+  profile: steady
+  environment:
+    network: local
+    service: in-process sample adapter
+output:
+  directory: ../results
+  formats: [terminal, json]
