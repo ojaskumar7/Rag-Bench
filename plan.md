@@ -595,27 +595,27 @@ changes are expected, but avoid building on unresolved semantics.
 
 Tasks:
 
--   [ ] Initialize `pyproject.toml` and `src/` package layout.
--   [ ] Add package metadata: name, version, description, Python
+-   [x] Initialize `pyproject.toml` and `src/` package layout.
+-   [x] Add package metadata: name, version, description, Python
     compatibility, dependencies, and license metadata.
--   [ ] Configure package discovery for the `src/` layout.
--   [ ] Configure formatting, linting, and pytest.
--   [ ] Implement core data models with Pydantic.
--   [ ] Implement core exceptions.
--   [ ] Implement the abstract retriever contract.
--   [ ] Create a tiny sample dataset.
--   [ ] Add tests for model validation and serialization.
--   [ ] Add a minimal README with installation and project purpose.
+-   [x] Configure package discovery for the `src/` layout.
+-   [x] Configure formatting, linting, and pytest.
+-   [x] Implement core data models with Pydantic.
+-   [x] Implement core exceptions.
+-   [x] Implement the abstract retriever contract.
+-   [x] Create a tiny sample dataset.
+-   [x] Add tests for model validation and serialization.
+-   [x] Add a minimal README with installation and project purpose.
 
 **Checkpoint 1 --- Core contracts work**
 
--   [ ] Package installs in editable mode from a fresh clone.
--   [ ] Package metadata and dependency declarations are valid.
--   [ ] Models validate correct inputs.
--   [ ] Invalid IDs, ranks, relevance grades, and malformed records fail
+-   [x] Package installs in editable mode from a fresh clone.
+-   [x] Package metadata and dependency declarations are valid.
+-   [x] Models validate correct inputs.
+-   [x] Invalid IDs, ranks, relevance grades, and malformed records fail
     clearly.
--   [ ] Adapter contract is importable without optional integrations.
--   [ ] Unit tests pass.
+-   [x] Adapter contract is importable without optional integrations.
+-   [x] Unit tests pass.
 
 **Exit condition:** core contracts can be imported and used by a
 separate example project.
@@ -1117,7 +1117,7 @@ standardized document results.
   Checkpoint   Deliverable                            Status
   ------------ -------------------------------------- ---------
   0            Architecture and contracts finalized   Complete
-  1            Python package and core models         Planned
+  1            Python package and core models         Complete
   2            Dataset loader and validation          Planned
   3            Adapter and retrieval execution        Planned
   4            Retrieval metrics verified             Planned

@@ -1,0 +1,14 @@
+{
+  "dataset_name": "sample-retrieval",
+  "version": "1.0",
+  "queries": [
+    {
+      "query_id": "q001",
+      "query": "What is retrieval augmented generation?",
+      "relevant_documents": [
+        {"doc_id": "doc_101", "relevance": 2},
+        {"doc_id": "doc_205", "relevance": 1}
+      ]
+    }
+  ]
+}
