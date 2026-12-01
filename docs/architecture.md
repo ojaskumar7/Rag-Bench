@@ -46,3 +46,5 @@ The [retrieval v1 API](retrieval-api.md) documents tag filters and slices, opt-i
 Generation shares the configured run, dataset hashing, and saved report lifecycle. Its adapter, dataset labels, and score groups are defined in the [generation API](generation-api.md).
 
 Performance runs share the artifact lifecycle and report raw request observations, workload settings, environment details, and measured summaries. See [performance workloads and timing boundaries](performance-api.md).
+
+Robustness suites share the artifact lifecycle and report labeled behavioral checks with reproduction inputs and outputs. See the [robustness suite format](robustness-api.md).

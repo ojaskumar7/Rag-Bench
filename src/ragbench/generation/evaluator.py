@@ -2,7 +2,6 @@
 
 from collections import defaultdict
 from statistics import mean
-from unicodedata import normalize
 
 from pydantic import BaseModel
 
@@ -14,6 +13,7 @@ from ragbench.generation.models import (
     GenerationSample,
     JudgeAssessment,
     JudgeSettings,
+    normalize_answer,
     validate_answer,
 )
 
@@ -103,7 +103,7 @@ def _deterministic_scores(sample: GenerationSample, output: Answer) -> dict[str,
         scores["exact_match"] = float(
             not output.abstained
             and any(
-                _normalize(output.answer) == _normalize(reference)
+                normalize_answer(output.answer) == normalize_answer(reference)
                 for reference in sample.reference_answers
             )
         )
@@ -114,10 +114,6 @@ def _deterministic_scores(sample: GenerationSample, output: Answer) -> dict[str,
             context_ids = {source.doc_id for source in output.context}
             scores["citation_validity"] = len(citations & context_ids) / len(citations)
     return scores
-
-
-def _normalize(text: str) -> str:
-    return " ".join(normalize("NFC", text).casefold().split())
 
 
 def _summarize(scores: dict[str, list[float]]) -> dict[str, MetricSummary]:

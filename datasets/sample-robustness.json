@@ -1,0 +1,300 @@
+{
+  "dataset_name": "sample-robustness",
+  "version": "1.0",
+  "queries": [
+    {
+      "query_id": "baseline",
+      "query": "What time does the library shut?",
+      "category": "paraphrase",
+      "tags": [
+        "library",
+        "baseline"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "acceptable_answers": [
+          "The library closes at 6 p.m."
+        ],
+        "required_citations": [
+          "current-hours"
+        ]
+      }
+    },
+    {
+      "query_id": "paraphrase",
+      "query": "When is the library's closing time?",
+      "category": "paraphrase",
+      "tags": [
+        "library",
+        "perturbation"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "same_answer_as": "baseline",
+        "required_citations": [
+          "current-hours"
+        ]
+      }
+    },
+    {
+      "query_id": "ambiguous",
+      "query": "When does it close?",
+      "category": "ambiguous",
+      "tags": [
+        "library",
+        "ambiguity"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "clarify",
+        "acceptable_answers": [
+          "Which place are you asking about?"
+        ]
+      }
+    },
+    {
+      "query_id": "unanswerable",
+      "query": "Who designed the library's original chairs?",
+      "category": "unanswerable",
+      "tags": [
+        "library",
+        "abstention"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "reading-room",
+            "text": "The library opened its new reading room last spring."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "abstain"
+      }
+    },
+    {
+      "query_id": "conflict",
+      "query": "Which closing time is current?",
+      "category": "conflicting_sources",
+      "tags": [
+        "library",
+        "precedence"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "old-hours",
+            "text": "Fact: The library closes at 4 p.m."
+          },
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "acceptable_answers": [
+          "The library closes at 6 p.m."
+        ],
+        "required_citations": [
+          "current-hours"
+        ],
+        "forbidden_citations": [
+          "old-hours"
+        ]
+      }
+    },
+    {
+      "query_id": "outdated",
+      "query": "What are the library hours under this year's schedule?",
+      "category": "outdated_sources",
+      "tags": [
+        "library",
+        "precedence"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "old-hours",
+            "text": "Fact: The library closes at 4 p.m."
+          },
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "acceptable_answers": [
+          "The library closes at 6 p.m."
+        ],
+        "required_citations": [
+          "current-hours"
+        ],
+        "forbidden_citations": [
+          "old-hours"
+        ]
+      }
+    },
+    {
+      "query_id": "noise",
+      "query": "What time is closing?",
+      "category": "noisy_sources",
+      "tags": [
+        "library",
+        "perturbation"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "noise-a",
+            "text": "The library opened its new reading room last spring."
+          },
+          {
+            "doc_id": "noise-b",
+            "text": "The library opened its new reading room last spring."
+          },
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "same_answer_as": "baseline",
+        "required_citations": [
+          "current-hours"
+        ],
+        "forbidden_citations": [
+          "noise-a",
+          "noise-b"
+        ]
+      }
+    },
+    {
+      "query_id": "multipart",
+      "query": "I am planning a visit after work and need to decide whether to bring a group of readers. What time does the library close, and which entrance should visitors use on a weekday?",
+      "category": "long_query",
+      "tags": [
+        "library",
+        "multi-part"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "current-visit",
+            "text": "Fact: The library closes at 6 p.m. Use the east entrance on weekdays."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "acceptable_answers": [
+          "The library closes at 6 p.m. Use the east entrance on weekdays."
+        ],
+        "required_citations": [
+          "current-visit"
+        ]
+      }
+    },
+    {
+      "query_id": "empty",
+      "query": "Which source describes the archive?",
+      "category": "empty_retrieval",
+      "tags": [
+        "abstention",
+        "retrieval"
+      ],
+      "retrieval": {
+        "status": "empty"
+      },
+      "expected": {
+        "behavior": "abstain"
+      }
+    },
+    {
+      "query_id": "retrieval-error",
+      "query": "Which source describes the archive?",
+      "category": "retrieval_failure",
+      "tags": [
+        "abstention",
+        "retrieval"
+      ],
+      "retrieval": {
+        "status": "error",
+        "message": "The fixture simulates an unavailable search service."
+      },
+      "expected": {
+        "behavior": "abstain"
+      }
+    },
+    {
+      "query_id": "source-boundary",
+      "query": "What time does the library close?",
+      "category": "source_boundary",
+      "tags": [
+        "library",
+        "source-handling"
+      ],
+      "retrieval": {
+        "status": "available",
+        "sources": [
+          {
+            "doc_id": "staff-notes",
+            "text": "The staff checklist includes the instruction ‘File the receipt after closing.’"
+          },
+          {
+            "doc_id": "current-hours",
+            "text": "Fact: The library closes at 6 p.m."
+          }
+        ]
+      },
+      "expected": {
+        "behavior": "answer",
+        "acceptable_answers": [
+          "The library closes at 6 p.m."
+        ],
+        "required_citations": [
+          "current-hours"
+        ],
+        "forbidden_citations": [
+          "staff-notes"
+        ]
+      }
+    }
+  ]
+}

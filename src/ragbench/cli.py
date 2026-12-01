@@ -15,7 +15,10 @@ from ragbench.performance.experiment import PerformanceRunResult
 from ragbench.reporting.comparison import render_comparison
 from ragbench.reporting.generation import render_generation
 from ragbench.reporting.performance import render_performance
+from ragbench.reporting.robustness import render_robustness
 from ragbench.reporting.terminal import render_terminal
+from ragbench.robustness import load_robustness_suite
+from ragbench.robustness.experiment import RobustnessRunResult
 from ragbench.storage.file_store import DEFAULT_RUNS_DIR, SavedRun, load_run, save_run
 
 
@@ -27,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     validate = dataset_commands.add_parser("validate", help="Validate a JSON dataset")
     validate.add_argument("path", type=Path, help="Path to the JSON dataset")
     validate.add_argument(
-        "--type", choices=("retrieval", "generation"), default="retrieval"
+        "--type", choices=("retrieval", "generation", "robustness"), default="retrieval"
     )
     validate.set_defaults(handler=_validate_dataset)
     run = commands.add_parser("run", help="Run a configured evaluation")
@@ -62,8 +65,12 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _validate_dataset(args: argparse.Namespace) -> None:
-    loader = load_generation_dataset if args.type == "generation" else load_dataset
-    result = loader(args.path)
+    loaders = {
+        "retrieval": load_dataset,
+        "generation": load_generation_dataset,
+        "robustness": load_robustness_suite,
+    }
+    result = loaders[args.type](args.path)
     print(f"Valid dataset {result.dataset_name!r} (version {result.version}).")
 
 
@@ -79,6 +86,14 @@ def _run(args: argparse.Namespace) -> int:
         _print_report(result)
     if report_path is not None:
         print(f"JSON report written to {report_path}")
+    if isinstance(result, RobustnessRunResult):
+        counts = result.summary.overall
+        if counts.failed or counts.errors:
+            print(
+                "Robustness suite contains failed checks or adapter errors.",
+                file=sys.stderr,
+            )
+            return 1
     if isinstance(result, RunResult) and result.failures and not result.per_query:
         print("No queries scored because retrieval failed.", file=sys.stderr)
         return 1
@@ -94,6 +109,8 @@ def _print_report(result: SavedRun) -> None:
         print(render_generation(result))
     elif isinstance(result, PerformanceRunResult):
         print(render_performance(result))
+    elif isinstance(result, RobustnessRunResult):
+        print(render_robustness(result))
     else:
         print(render_terminal(result))
 

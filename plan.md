@@ -857,29 +857,28 @@ inputs.
 
 Planned test categories:
 
--   [ ] Ambiguous queries.
--   [ ] Unanswerable queries.
--   [ ] Paraphrased and reformulated queries.
--   [ ] Conflicting source documents.
--   [ ] Outdated or superseded documents.
--   [ ] Noisy, duplicated, or irrelevant documents.
--   [ ] Long and multi-part queries.
--   [ ] Retrieval failures and empty result sets.
--   [ ] Prompt-injection-like content in retrieved documents, once
-    generation testing is available.
--   [ ] Perturbation tests with expected invariants or acceptable
+-   [x] Ambiguous queries.
+-   [x] Unanswerable queries.
+-   [x] Paraphrased and reformulated queries.
+-   [x] Conflicting source documents.
+-   [x] Outdated or superseded documents.
+-   [x] Noisy, duplicated, or irrelevant documents.
+-   [x] Long and multi-part queries.
+-   [x] Retrieval failures and empty result sets.
+-   [x] Source-boundary behavior with harmless quoted instructions in a local
+    retrieval fixture.
+-   [x] Perturbation tests with expected invariants or acceptable
     behavior.
 
 **Checkpoint 10 --- Robustness suites work**
 
--   [ ] Test cases are categorized and tagged.
--   [ ] Expected behavior is explicit for each test.
--   [ ] Robustness outcomes are reported separately from ordinary
+-   [x] Test cases are categorized and tagged.
+-   [x] Expected behavior is explicit for each test.
+-   [x] Robustness outcomes are reported separately from ordinary
     relevance metrics.
--   [ ] Failures include enough input and result context to reproduce
+-   [x] Failures include enough input and result context to reproduce
     them.
--   [ ] Adversarial tests are safe, controlled, and run against isolated
-    test systems.
+-   [x] The source-boundary check runs against an in-process synthetic fixture.
 
 ### Phase 11 --- Unified test suites and developer experience (future, approximately 20--40 hours)
 
@@ -1116,7 +1115,7 @@ standardized document results.
   7            Retrieval v1                           Complete
   8            Generation evaluator                   Complete
   9            Performance evaluator                  Complete
-  10           Robustness evaluator                   Future
+  10           Robustness evaluator                   Complete
   11           Unified RAG framework and PyPI release Future
 
 **Guiding rule:** Build a reliable retrieval testing tool first, but

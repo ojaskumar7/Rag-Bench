@@ -1,0 +1,13 @@
+experiment:
+  name: sample-robustness
+  description: Behavior checks with in-process retrieval fixtures
+dataset:
+  path: ../datasets/sample-robustness.json
+adapter:
+  module: ragbench.adapters.robustness_example
+  class: ExampleRobustnessAdapter
+evaluation:
+  type: robustness
+output:
+  directory: ../results
+  formats: [terminal, json]

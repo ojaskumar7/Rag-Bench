@@ -11,9 +11,10 @@ from ragbench.evaluation.result import RunResult
 from ragbench.generation.experiment import GenerationRunResult
 from ragbench.performance.experiment import PerformanceRunResult
 from ragbench.reporting.json_report import write_json_report
+from ragbench.robustness.experiment import RobustnessRunResult
 
 DEFAULT_RUNS_DIR = Path("results")
-SavedRun = RunResult | GenerationRunResult | PerformanceRunResult
+SavedRun = RunResult | GenerationRunResult | PerformanceRunResult | RobustnessRunResult
 _saved_run = TypeAdapter(SavedRun)
 
 

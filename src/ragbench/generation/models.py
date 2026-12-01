@@ -1,6 +1,7 @@
 """Dataset, answer, and optional judge contracts for generation evaluation."""
 
 from typing import Annotated, Self
+from unicodedata import normalize
 
 from pydantic import (
     BaseModel,
@@ -96,3 +97,7 @@ def validate_answer(output: object) -> Answer:
     if not isinstance(output, Answer):
         raise TypeError("generator must return an Answer")
     return Answer.model_validate(output)
+
+
+def normalize_answer(text: str) -> str:
+    return " ".join(normalize("NFC", text).casefold().split())

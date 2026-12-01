@@ -16,11 +16,16 @@ from ragbench.performance.experiment import (
     PerformanceRunResult,
     run_performance_experiment,
 )
+from ragbench.robustness.experiment import (
+    RobustnessRunConfig,
+    RobustnessRunResult,
+    run_robustness_experiment,
+)
 
 
 def run_configured_experiment(
     config_path: Path,
-) -> RunResult | GenerationRunResult | PerformanceRunResult:
+) -> RunResult | GenerationRunResult | PerformanceRunResult | RobustnessRunResult:
     config_path = config_path.absolute()
     data = read_config(config_path)
     evaluation = data.get("evaluation") if isinstance(data, dict) else None
@@ -34,6 +39,9 @@ def run_configured_experiment(
     if isinstance(evaluation, dict) and evaluation.get("type") == "performance":
         config = validate_config(config_path, data, PerformanceRunConfig)
         return run_performance_experiment(config_path, config)
+    if isinstance(evaluation, dict) and evaluation.get("type") == "robustness":
+        config = validate_config(config_path, data, RobustnessRunConfig)
+        return run_robustness_experiment(config_path, config)
     return run_retrieval_experiment(
         config_path, validate_retrieval_config(config_path, data)
     )

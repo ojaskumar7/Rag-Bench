@@ -99,3 +99,20 @@ workload settings, and environment metadata. Verified percentile interpolation,
 actual worker overlap, ordered observations, timeout and error accounting,
 usage totals, and CLI report persistence. All 83 tests and both Ruff checks
 passed. Checkpoint 10 covers robustness evaluation.
+
+## Checkpoint 10 · Robustness evaluation
+
+Added a tagged suite format with explicit response, citation, and cross-case
+expectations. Results record passes, mismatches, and adapter errors by case,
+category, and tag. Saved artifacts include the fixtures, expected behaviors,
+outputs, and diagnostics needed for reproduction. The CLI saves the result
+before returning a failure status.
+
+The [robustness guide](robustness-api.md) documents the suite format and adapter
+contract. The source-boundary check uses harmless quoted text against the bundled
+in-process fixture. Its result covers fixture behavior.
+
+The packaged suite passed all 11 cases. Verification also covered a deliberate
+mismatch, an adapter error, an invalid reference, preserved reproduction inputs,
+and a saved failure report. All 88 tests and both Ruff checks passed.
+Checkpoint 11 covers unified suites and release work.
