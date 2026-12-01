@@ -20,6 +20,21 @@ every query through a deterministic retriever. It prints the ranked document IDs
 for each query. See [the custom adapter example](examples/custom_adapter.py) for
 wrapping an existing search function.
 
+To score the sample at cutoffs 1 and 3 from Python:
+
+```python
+from examples.basic_retriever import SAMPLE_DATASET, ExampleRetriever
+from ragbench.datasets import load_dataset
+from ragbench.evaluation import run_retrieval
+from ragbench.evaluators.retrieval import evaluate_retrieval
+
+dataset = load_dataset(SAMPLE_DATASET)
+cutoffs = [1, 3]
+rankings = run_retrieval(dataset, ExampleRetriever(), k=max(cutoffs))
+scores = evaluate_retrieval(dataset, rankings, cutoffs)
+print(scores.aggregate[3]["recall"])
+```
+
 To check a dataset file on its own, run:
 
 ```sh

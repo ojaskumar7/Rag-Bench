@@ -27,3 +27,9 @@ The CLI uses standard-library `argparse` for its first command. Validation runs 
 Added `run_retrieval()` to send each query and the requested `k` to a `BaseRetriever` and return validated rankings keyed by query ID. The custom adapter example converts ordered IDs from a search function into standardized records. The runner revalidates each document and checks ranking size, rank order, and ID uniqueness.
 
 Chose to stop at the first failure. `RetrievalError` identifies the failing query and preserves the adapter exception as its cause. The complete suite passed with 39 tests, both Ruff checks passed, and the sample run printed `doc_101` followed by `doc_205` for `q001`. Checkpoint 4 covers retrieval metrics.
+
+## Checkpoint 4 · Retrieval metrics
+
+Implemented Recall, Precision, Hit Rate, MRR, and graded nDCG. The evaluator takes validated rankings and distinct positive cutoffs, then returns per-query scores and macro averages indexed by cutoff. The nDCG calculation scales actual and ideal gains by the same factor to keep large grades finite.
+
+Verified all five metrics against hand-calculated values. Tests cover empty and short rankings, missed relevant IDs, tied native scores, graded and ideal rankings, and macro averages across multiple queries. All 54 tests and both Ruff checks passed. Checkpoint 5 covers CLI orchestration and reports.

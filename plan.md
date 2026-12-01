@@ -680,25 +680,25 @@ metrics.
 
 Tasks:
 
--   [ ] Implement Recall@K.
--   [ ] Implement Precision@K.
--   [ ] Implement Hit Rate@K.
--   [ ] Implement MRR@K.
--   [ ] Implement nDCG@K with graded relevance.
--   [ ] Support configurable K values.
--   [ ] Produce per-query metric values.
--   [ ] Produce macro aggregate values.
--   [ ] Test empty results, short results, missing relevant IDs, and
+-   [x] Implement Recall@K.
+-   [x] Implement Precision@K.
+-   [x] Implement Hit Rate@K.
+-   [x] Implement MRR@K.
+-   [x] Implement nDCG@K with graded relevance.
+-   [x] Support configurable K values.
+-   [x] Produce per-query metric values.
+-   [x] Produce macro aggregate values.
+-   [x] Test empty results, short results, missing relevant IDs, and
     ranking edge cases.
 
 **Checkpoint 4 --- Metric correctness**
 
--   [ ] Every metric has unit tests with hand-calculated expected
+-   [x] Every metric has unit tests with hand-calculated expected
     values.
--   [ ] nDCG tests include graded relevance and ideal ranking.
--   [ ] Metrics are independent of the adapter implementation.
--   [ ] Metric outputs include their K parameter.
--   [ ] Aggregate scores can be traced back to per-query scores.
+-   [x] nDCG tests include graded relevance and ideal ranking.
+-   [x] Metrics are independent of the adapter implementation.
+-   [x] Metric outputs include their K parameter.
+-   [x] Aggregate scores can be traced back to per-query scores.
 
 **Exit condition:** metric results are trusted for the documented
 policies.
@@ -1120,7 +1120,7 @@ standardized document results.
   1            Python package and core models         Complete
   2            Dataset loader and validation          Complete
   3            Adapter and retrieval execution        Complete
-  4            Retrieval metrics verified             Planned
+  4            Retrieval metrics verified             Complete
   5            Retrieval-only CLI MVP                 Planned
   6            Run persistence and comparison         Planned
   7            Retrieval v1                           Planned

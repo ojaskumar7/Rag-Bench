@@ -21,6 +21,8 @@ The [custom adapter example](../examples/custom_adapter.py) shows how to turn a 
 
 ## Retrieval scoring
 
+Call `ragbench.evaluators.retrieval.evaluate_retrieval(dataset, rankings, k_values)` with the validated rankings returned by `run_retrieval()`. Request `max(k_values)` from the retriever to cover all cutoffs in one pass. Supply distinct positive cutoffs and a ranking for every query. Results expose `per_query[query_id][k][metric]` and `aggregate[k][metric]`. Metric names are `recall`, `precision`, `hit_rate`, `mrr`, and `ndcg`.
+
 Compute each metric for every configured positive `K`, using at most the first `K` results. Let `hits` be the number of returned IDs in that prefix with a positive ground-truth grade.
 
 | Metric | Calculation per query |
